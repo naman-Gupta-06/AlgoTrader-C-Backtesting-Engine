@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/backtester.dir/src/main.cpp.o CMakeFiles/backtester.dir/src/events.cpp.o CMakeFiles/backtester.dir/src/csv_reader.cpp.o CMakeFiles/backtester.dir/src/data_handler.cpp.o CMakeFiles/backtester.dir/src/strategy.cpp.o -o backtester 

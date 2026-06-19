@@ -1,0 +1,3 @@
+/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles/backtester.dir
+/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles/edit_cache.dir
+/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles/rebuild_cache.dir

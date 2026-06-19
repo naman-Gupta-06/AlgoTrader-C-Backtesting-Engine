@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.16)
+
+project(Backtester)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include_directories(include)
+
+add_executable(
+    backtester
+
+    src/main.cpp
+    src/events.cpp
+    src/csv_reader.cpp
+    src/data_handler.cpp
+    src/strategy.cpp
+)
