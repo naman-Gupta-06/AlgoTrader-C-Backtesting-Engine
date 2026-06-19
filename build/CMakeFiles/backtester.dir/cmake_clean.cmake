@@ -7,6 +7,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/backtester.dir/src/events.cpp.o.d"
   "CMakeFiles/backtester.dir/src/main.cpp.o"
   "CMakeFiles/backtester.dir/src/main.cpp.o.d"
+  "CMakeFiles/backtester.dir/src/portfolio.cpp.o"
+  "CMakeFiles/backtester.dir/src/portfolio.cpp.o.d"
   "CMakeFiles/backtester.dir/src/strategy.cpp.o"
   "CMakeFiles/backtester.dir/src/strategy.cpp.o.d"
   "backtester"

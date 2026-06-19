@@ -15,4 +15,5 @@ add_executable(
     src/csv_reader.cpp
     src/data_handler.cpp
     src/strategy.cpp
+    src/portfolio.cpp
 )

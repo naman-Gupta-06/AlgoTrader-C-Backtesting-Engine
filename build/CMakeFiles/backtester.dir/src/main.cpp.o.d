@@ -157,4 +157,5 @@ CMakeFiles/backtester.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/vector.tcc \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/bar.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/data_handler.hpp \
- /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/strategy.hpp
+ /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/strategy.hpp \
+ /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/portfolio.hpp
