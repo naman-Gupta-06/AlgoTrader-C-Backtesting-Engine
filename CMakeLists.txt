@@ -16,4 +16,5 @@ add_executable(
     src/strategy.cpp
     src/portfolio.cpp
     src/execution_handler.cpp
+    src/engine.cpp
 )

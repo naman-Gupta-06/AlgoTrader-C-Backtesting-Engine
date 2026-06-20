@@ -177,6 +177,30 @@ src/data_handler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/data_handler.cpp.s
 .PHONY : src/data_handler.cpp.s
 
+src/engine.o: src/engine.cpp.o
+.PHONY : src/engine.o
+
+# target to build an object file
+src/engine.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/engine.cpp.o
+.PHONY : src/engine.cpp.o
+
+src/engine.i: src/engine.cpp.i
+.PHONY : src/engine.i
+
+# target to preprocess a source file
+src/engine.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/engine.cpp.i
+.PHONY : src/engine.cpp.i
+
+src/engine.s: src/engine.cpp.s
+.PHONY : src/engine.s
+
+# target to generate assembly for a file
+src/engine.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/engine.cpp.s
+.PHONY : src/engine.cpp.s
+
 src/execution_handler.o: src/execution_handler.cpp.o
 .PHONY : src/execution_handler.o
 
@@ -288,6 +312,9 @@ help:
 	@echo "... src/data_handler.o"
 	@echo "... src/data_handler.i"
 	@echo "... src/data_handler.s"
+	@echo "... src/engine.o"
+	@echo "... src/engine.i"
+	@echo "... src/engine.s"
 	@echo "... src/execution_handler.o"
 	@echo "... src/execution_handler.i"
 	@echo "... src/execution_handler.s"

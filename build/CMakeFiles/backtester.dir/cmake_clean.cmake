@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/backtester.dir/src/csv_reader.cpp.o.d"
   "CMakeFiles/backtester.dir/src/data_handler.cpp.o"
   "CMakeFiles/backtester.dir/src/data_handler.cpp.o.d"
+  "CMakeFiles/backtester.dir/src/engine.cpp.o"
+  "CMakeFiles/backtester.dir/src/engine.cpp.o.d"
   "CMakeFiles/backtester.dir/src/execution_handler.cpp.o"
   "CMakeFiles/backtester.dir/src/execution_handler.cpp.o.d"
   "CMakeFiles/backtester.dir/src/main.cpp.o"

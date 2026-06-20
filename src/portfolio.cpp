@@ -12,28 +12,12 @@ double Portfolio::getShares() const {
     return shares;
 }
 
-void Portfolio::buy(double price) {
-    if(cash >= price) {
-        std::cout << "BUY @ " << price << "\n";
-        cash -= price;
-        shares++;
-    }
-}
-
-void Portfolio::sell(double price) {
-    if(shares > 0) {
-        std::cout << "SELL @ " << price << "\n";
-        cash += price;
-        shares--;
-    }
-}
-
 double Portfolio::getPortfolioValue(double currentPrice) const {
     return cash + (shares * currentPrice);
 }
 
 void Portfolio::processSignal(const SignalEvent& signal) {
-    eventqueue.push(std::make_shared<OrderEvent>(signal.symbol, 1, signal.direction));
+    eventqueue.push(std::make_shared<OrderEvent>(signal.symbol, 1, signal.direction, signal.price));
 }
 
 void Portfolio::processFill(const FillEvent& fill) {

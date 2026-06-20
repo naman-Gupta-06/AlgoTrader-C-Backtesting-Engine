@@ -4,6 +4,6 @@ ExecutionHandler::ExecutionHandler(EventQueue& eventqueue)
                 : eventqueue(eventqueue) {}
 
 
-void ExecutionHandler::executeOrder(const OrderEvent& order, double price) {
-    eventqueue.push(std::make_shared<FillEvent>(order.symbol, order.direction, order.quantity, price));
+void ExecutionHandler::executeOrder(const OrderEvent& order) {
+    eventqueue.push(std::make_shared<FillEvent>(order.symbol, order.direction, order.quantity, order.price));
 }

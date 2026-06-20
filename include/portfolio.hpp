@@ -15,9 +15,6 @@ public:
     double getCash() const;
     double getShares() const;
 
-    void buy(double price);
-    void sell(double price);
-
     double getPortfolioValue(double currentPrice) const;
 
     void processSignal(const SignalEvent& signal);

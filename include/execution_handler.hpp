@@ -10,5 +10,5 @@ private:
 public:
     explicit ExecutionHandler(EventQueue& eventQueue);
    
-    void executeOrder(const OrderEvent& order, double price);
+    void executeOrder(const OrderEvent& order);
 };

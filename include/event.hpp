@@ -35,18 +35,21 @@ public:
     std::string direction;
     long timestamp;
     double strength;
+    double price;
 
     SignalEvent(
         const std::string& symbol,
         const std::string& direction,
         long timestamp,
-        double strength
+        double strength,
+        double price
     )
         : Event(EventType::Signal),
           symbol(symbol),
           direction(direction),
           timestamp(timestamp),
-          strength(strength)
+          strength(strength),
+          price(price)
     {
     }
 };
@@ -56,16 +59,19 @@ public:
     std::string symbol;
     int quantity;
     std::string direction;
+    double price;
 
     OrderEvent(
         const std::string& symbol,
         int quantity,
-        const std::string& direction
+        const std::string& direction,
+        double price
     )
         : Event(EventType::Order),
           symbol(symbol),
           quantity(quantity),
-          direction(direction)
+          direction(direction),
+          price(price)
     {
     }
 };
