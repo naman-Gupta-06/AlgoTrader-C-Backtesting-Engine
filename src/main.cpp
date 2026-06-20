@@ -15,7 +15,7 @@ int main() {
 
     EventQueue eventqueue;
     Portfolio portfolio(10000, eventqueue);
-    DataHandler dataHandler(bars);
+    DataHandler dataHandler(bars, "AAPL");
     ExecutionHandler executionHandler(eventqueue);
 
     SMAStrategy strategy(dataHandler, eventqueue, 5, 20);
@@ -29,6 +29,9 @@ int main() {
     std::cout << portfolio.getCash() << "\n";
     std::cout << portfolio.getShares() << "\n";
     std::cout << portfolio.getPortfolioValue(bars.back().close)<< "\n";
+
+    std::cout << "Trades : " << portfolio.getTradeCount() << "\n";
+    std::cout << "Return (%): " << portfolio.getTotalReturn(bars.back().close) << "\n";
 
     return 0;
 }

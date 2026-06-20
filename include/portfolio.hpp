@@ -5,8 +5,10 @@
 
 class Portfolio {
 private:
+    double initialCash;
     double cash;
     int shares;
+    int tradeCount;
     EventQueue& eventqueue;
 
 public:
@@ -20,4 +22,8 @@ public:
     void processSignal(const SignalEvent& signal);
 
     void processFill(const FillEvent& fill);
+    
+    int getTradeCount() const;
+
+    double getTotalReturn(double currentPrice) const;
 };

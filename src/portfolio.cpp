@@ -2,7 +2,7 @@
 #include "../include/portfolio.hpp"
 
 Portfolio::Portfolio(double initialCash, EventQueue& eventqueue) 
-         : cash(initialCash), shares(0), eventqueue(eventqueue) {}
+         : initialCash(initialCash), cash(initialCash), shares(0), eventqueue(eventqueue), tradeCount(0) {}
 
 double Portfolio::getCash() const {
     return cash;
@@ -21,6 +21,8 @@ void Portfolio::processSignal(const SignalEvent& signal) {
 }
 
 void Portfolio::processFill(const FillEvent& fill) {
+    tradeCount++;
+
     if(fill.direction == "BUY") {
         if(fill.quantity * fill.fillPrice > cash) {
             std::cerr << "NOT ENOUGH CASH TO BUY SHARES\n";
@@ -37,4 +39,14 @@ void Portfolio::processFill(const FillEvent& fill) {
         shares -= fill.quantity;
         cash += fill.quantity * fill.fillPrice;
     }
+}
+
+int Portfolio::getTradeCount() const {
+    return tradeCount;
+}
+
+double Portfolio::getTotalReturn(double currentPrice) const {
+    double finalPrice = getPortfolioValue(currentPrice);
+
+    return ((finalPrice - initialCash) / initialCash) * 100.0; 
 }

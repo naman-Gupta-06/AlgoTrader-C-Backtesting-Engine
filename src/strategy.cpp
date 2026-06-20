@@ -34,11 +34,11 @@ void SMAStrategy::calculateSignals() {
         double longSMA = calculateSMA(bars, i, longWindow);
 
         if (shortSMA > longSMA && !inPosition) {
-            eventqueue.push(std::make_shared<SignalEvent>("AAPL", "BUY", 0, 1.0, bars[i].close));
+            eventqueue.push(std::make_shared<SignalEvent>(dataHandler.getSymbol(), "BUY", 0, 1.0, bars[i].close));
             inPosition = true;
 
         } else if (shortSMA < longSMA && inPosition) {
-            eventqueue.push(std::make_shared<SignalEvent>("AAPL", "SELL", 0, 1.0, bars[i].close));
+            eventqueue.push(std::make_shared<SignalEvent>(dataHandler.getSymbol(), "SELL", 0, 1.0, bars[i].close));
             inPosition = false;
             
         }

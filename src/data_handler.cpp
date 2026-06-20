@@ -1,7 +1,7 @@
 #include "../include/data_handler.hpp"
 
-DataHandler::DataHandler(const std::vector<Bar>& bars)
-    : bars(bars), currentIndex(0) {}
+DataHandler::DataHandler(const std::vector<Bar>& bars, std::string symbol)
+    : bars(bars), symbol(symbol), currentIndex(0) {}
 
 bool DataHandler::hasNext() const {
     return currentIndex < bars.size();
@@ -27,4 +27,8 @@ size_t DataHandler::totalBars() const {
 
 const std::vector<Bar>& DataHandler::getBars() const {
     return bars;
+}
+
+const std::string& DataHandler::getSymbol() const {
+    return symbol;
 }

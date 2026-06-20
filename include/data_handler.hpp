@@ -8,9 +8,10 @@ class DataHandler {
 private:
     const std::vector<Bar>& bars;
     size_t currentIndex;
+    std::string symbol;
 
 public:
-    explicit DataHandler(const std::vector<Bar>& bars);
+    explicit DataHandler(const std::vector<Bar>& bars, std::string symbol);
 
     bool hasNext() const;
 
@@ -23,4 +24,6 @@ public:
     size_t totalBars() const;
 
     const std::vector<Bar>& getBars() const;
+
+    const std::string& getSymbol() const;
 };
