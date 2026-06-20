@@ -177,29 +177,29 @@ src/data_handler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/data_handler.cpp.s
 .PHONY : src/data_handler.cpp.s
 
-src/events.o: src/events.cpp.o
-.PHONY : src/events.o
+src/execution_handler.o: src/execution_handler.cpp.o
+.PHONY : src/execution_handler.o
 
 # target to build an object file
-src/events.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/events.cpp.o
-.PHONY : src/events.cpp.o
+src/execution_handler.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/execution_handler.cpp.o
+.PHONY : src/execution_handler.cpp.o
 
-src/events.i: src/events.cpp.i
-.PHONY : src/events.i
+src/execution_handler.i: src/execution_handler.cpp.i
+.PHONY : src/execution_handler.i
 
 # target to preprocess a source file
-src/events.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/events.cpp.i
-.PHONY : src/events.cpp.i
+src/execution_handler.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/execution_handler.cpp.i
+.PHONY : src/execution_handler.cpp.i
 
-src/events.s: src/events.cpp.s
-.PHONY : src/events.s
+src/execution_handler.s: src/execution_handler.cpp.s
+.PHONY : src/execution_handler.s
 
 # target to generate assembly for a file
-src/events.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/events.cpp.s
-.PHONY : src/events.cpp.s
+src/execution_handler.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/execution_handler.cpp.s
+.PHONY : src/execution_handler.cpp.s
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -288,9 +288,9 @@ help:
 	@echo "... src/data_handler.o"
 	@echo "... src/data_handler.i"
 	@echo "... src/data_handler.s"
-	@echo "... src/events.o"
-	@echo "... src/events.i"
-	@echo "... src/events.s"
+	@echo "... src/execution_handler.o"
+	@echo "... src/execution_handler.i"
+	@echo "... src/execution_handler.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

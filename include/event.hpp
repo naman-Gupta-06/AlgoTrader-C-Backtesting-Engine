@@ -32,16 +32,19 @@ public:
 class SignalEvent : public Event {
 public:
     std::string symbol;
+    std::string direction;
     long timestamp;
     double strength;
 
     SignalEvent(
         const std::string& symbol,
+        const std::string& direction,
         long timestamp,
         double strength
     )
         : Event(EventType::Signal),
           symbol(symbol),
+          direction(direction),
           timestamp(timestamp),
           strength(strength)
     {
@@ -71,16 +74,19 @@ public:
 class FillEvent : public Event {
 public:
     std::string symbol;
+    std::string direction;
     int quantity;
     double fillPrice;
 
     FillEvent(
         const std::string& symbol,
+        const std::string& direction,
         int quantity,
         double fillPrice
     )
         : Event(EventType::Fill),
           symbol(symbol),
+          direction(direction),
           quantity(quantity),
           fillPrice(fillPrice)
     {

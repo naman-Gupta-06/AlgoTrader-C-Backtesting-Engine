@@ -11,9 +11,9 @@ add_executable(
     backtester
 
     src/main.cpp
-    src/events.cpp
     src/csv_reader.cpp
     src/data_handler.cpp
     src/strategy.cpp
     src/portfolio.cpp
+    src/execution_handler.cpp
 )

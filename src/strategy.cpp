@@ -2,9 +2,9 @@
 
 #include <iostream>
 
-SMAStrategy::SMAStrategy(DataHandler& dataHandler, Portfolio& portfolio, int shortWindow, int longWindow)
+SMAStrategy::SMAStrategy(DataHandler& dataHandler, EventQueue& eventqueue, int shortWindow, int longWindow)
             : dataHandler(dataHandler), 
-              portfolio(portfolio),
+              eventqueue(eventqueue),
               shortWindow(shortWindow), 
               longWindow(longWindow) {}
 
@@ -34,11 +34,11 @@ void SMAStrategy::calculateSignals() {
         double longSMA = calculateSMA(bars, i, longWindow);
 
         if (shortSMA > longSMA && !inPosition) {
-            portfolio.buy(bars[i].close);
+            eventqueue.push(std::make_shared<SignalEvent>("AAPL", "BUY", 0, 1.0));
             inPosition = true;
 
         } else if (shortSMA < longSMA && inPosition) {
-            portfolio.sell(bars[i].close);
+            eventqueue.push(std::make_shared<SignalEvent>("AAPL", "SELL", 0, 1.0));
             inPosition = false;
             
         }
