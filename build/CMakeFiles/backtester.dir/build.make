@@ -111,24 +111,38 @@ CMakeFiles/backtester.dir/src/data_handler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/backtester.dir/src/data_handler.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/data_handler.cpp -o CMakeFiles/backtester.dir/src/data_handler.cpp.s
 
-CMakeFiles/backtester.dir/src/strategy.cpp.o: CMakeFiles/backtester.dir/flags.make
-CMakeFiles/backtester.dir/src/strategy.cpp.o: /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/strategy.cpp
-CMakeFiles/backtester.dir/src/strategy.cpp.o: CMakeFiles/backtester.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/backtester.dir/src/strategy.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/backtester.dir/src/strategy.cpp.o -MF CMakeFiles/backtester.dir/src/strategy.cpp.o.d -o CMakeFiles/backtester.dir/src/strategy.cpp.o -c /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/strategy.cpp
+CMakeFiles/backtester.dir/src/sma_strategy.cpp.o: CMakeFiles/backtester.dir/flags.make
+CMakeFiles/backtester.dir/src/sma_strategy.cpp.o: /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/sma_strategy.cpp
+CMakeFiles/backtester.dir/src/sma_strategy.cpp.o: CMakeFiles/backtester.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/backtester.dir/src/sma_strategy.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/backtester.dir/src/sma_strategy.cpp.o -MF CMakeFiles/backtester.dir/src/sma_strategy.cpp.o.d -o CMakeFiles/backtester.dir/src/sma_strategy.cpp.o -c /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/sma_strategy.cpp
 
-CMakeFiles/backtester.dir/src/strategy.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/backtester.dir/src/strategy.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/strategy.cpp > CMakeFiles/backtester.dir/src/strategy.cpp.i
+CMakeFiles/backtester.dir/src/sma_strategy.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/backtester.dir/src/sma_strategy.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/sma_strategy.cpp > CMakeFiles/backtester.dir/src/sma_strategy.cpp.i
 
-CMakeFiles/backtester.dir/src/strategy.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/backtester.dir/src/strategy.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/strategy.cpp -o CMakeFiles/backtester.dir/src/strategy.cpp.s
+CMakeFiles/backtester.dir/src/sma_strategy.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/backtester.dir/src/sma_strategy.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/sma_strategy.cpp -o CMakeFiles/backtester.dir/src/sma_strategy.cpp.s
+
+CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o: CMakeFiles/backtester.dir/flags.make
+CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o: /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/rsi_strategy.cpp
+CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o: CMakeFiles/backtester.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o -MF CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o.d -o CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o -c /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/rsi_strategy.cpp
+
+CMakeFiles/backtester.dir/src/rsi_strategy.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/backtester.dir/src/rsi_strategy.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/rsi_strategy.cpp > CMakeFiles/backtester.dir/src/rsi_strategy.cpp.i
+
+CMakeFiles/backtester.dir/src/rsi_strategy.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/backtester.dir/src/rsi_strategy.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/rsi_strategy.cpp -o CMakeFiles/backtester.dir/src/rsi_strategy.cpp.s
 
 CMakeFiles/backtester.dir/src/portfolio.cpp.o: CMakeFiles/backtester.dir/flags.make
 CMakeFiles/backtester.dir/src/portfolio.cpp.o: /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/portfolio.cpp
 CMakeFiles/backtester.dir/src/portfolio.cpp.o: CMakeFiles/backtester.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/backtester.dir/src/portfolio.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/backtester.dir/src/portfolio.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/backtester.dir/src/portfolio.cpp.o -MF CMakeFiles/backtester.dir/src/portfolio.cpp.o.d -o CMakeFiles/backtester.dir/src/portfolio.cpp.o -c /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/portfolio.cpp
 
 CMakeFiles/backtester.dir/src/portfolio.cpp.i: cmake_force
@@ -142,7 +156,7 @@ CMakeFiles/backtester.dir/src/portfolio.cpp.s: cmake_force
 CMakeFiles/backtester.dir/src/execution_handler.cpp.o: CMakeFiles/backtester.dir/flags.make
 CMakeFiles/backtester.dir/src/execution_handler.cpp.o: /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/execution_handler.cpp
 CMakeFiles/backtester.dir/src/execution_handler.cpp.o: CMakeFiles/backtester.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/backtester.dir/src/execution_handler.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/backtester.dir/src/execution_handler.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/backtester.dir/src/execution_handler.cpp.o -MF CMakeFiles/backtester.dir/src/execution_handler.cpp.o.d -o CMakeFiles/backtester.dir/src/execution_handler.cpp.o -c /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/execution_handler.cpp
 
 CMakeFiles/backtester.dir/src/execution_handler.cpp.i: cmake_force
@@ -156,7 +170,7 @@ CMakeFiles/backtester.dir/src/execution_handler.cpp.s: cmake_force
 CMakeFiles/backtester.dir/src/engine.cpp.o: CMakeFiles/backtester.dir/flags.make
 CMakeFiles/backtester.dir/src/engine.cpp.o: /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/engine.cpp
 CMakeFiles/backtester.dir/src/engine.cpp.o: CMakeFiles/backtester.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/backtester.dir/src/engine.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/backtester.dir/src/engine.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/backtester.dir/src/engine.cpp.o -MF CMakeFiles/backtester.dir/src/engine.cpp.o.d -o CMakeFiles/backtester.dir/src/engine.cpp.o -c /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/engine.cpp
 
 CMakeFiles/backtester.dir/src/engine.cpp.i: cmake_force
@@ -167,15 +181,31 @@ CMakeFiles/backtester.dir/src/engine.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/backtester.dir/src/engine.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/engine.cpp -o CMakeFiles/backtester.dir/src/engine.cpp.s
 
+CMakeFiles/backtester.dir/src/metrics.cpp.o: CMakeFiles/backtester.dir/flags.make
+CMakeFiles/backtester.dir/src/metrics.cpp.o: /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/metrics.cpp
+CMakeFiles/backtester.dir/src/metrics.cpp.o: CMakeFiles/backtester.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/backtester.dir/src/metrics.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/backtester.dir/src/metrics.cpp.o -MF CMakeFiles/backtester.dir/src/metrics.cpp.o.d -o CMakeFiles/backtester.dir/src/metrics.cpp.o -c /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/metrics.cpp
+
+CMakeFiles/backtester.dir/src/metrics.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/backtester.dir/src/metrics.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/metrics.cpp > CMakeFiles/backtester.dir/src/metrics.cpp.i
+
+CMakeFiles/backtester.dir/src/metrics.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/backtester.dir/src/metrics.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/metrics.cpp -o CMakeFiles/backtester.dir/src/metrics.cpp.s
+
 # Object files for target backtester
 backtester_OBJECTS = \
 "CMakeFiles/backtester.dir/src/main.cpp.o" \
 "CMakeFiles/backtester.dir/src/csv_reader.cpp.o" \
 "CMakeFiles/backtester.dir/src/data_handler.cpp.o" \
-"CMakeFiles/backtester.dir/src/strategy.cpp.o" \
+"CMakeFiles/backtester.dir/src/sma_strategy.cpp.o" \
+"CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o" \
 "CMakeFiles/backtester.dir/src/portfolio.cpp.o" \
 "CMakeFiles/backtester.dir/src/execution_handler.cpp.o" \
-"CMakeFiles/backtester.dir/src/engine.cpp.o"
+"CMakeFiles/backtester.dir/src/engine.cpp.o" \
+"CMakeFiles/backtester.dir/src/metrics.cpp.o"
 
 # External object files for target backtester
 backtester_EXTERNAL_OBJECTS =
@@ -183,13 +213,15 @@ backtester_EXTERNAL_OBJECTS =
 backtester: CMakeFiles/backtester.dir/src/main.cpp.o
 backtester: CMakeFiles/backtester.dir/src/csv_reader.cpp.o
 backtester: CMakeFiles/backtester.dir/src/data_handler.cpp.o
-backtester: CMakeFiles/backtester.dir/src/strategy.cpp.o
+backtester: CMakeFiles/backtester.dir/src/sma_strategy.cpp.o
+backtester: CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o
 backtester: CMakeFiles/backtester.dir/src/portfolio.cpp.o
 backtester: CMakeFiles/backtester.dir/src/execution_handler.cpp.o
 backtester: CMakeFiles/backtester.dir/src/engine.cpp.o
+backtester: CMakeFiles/backtester.dir/src/metrics.cpp.o
 backtester: CMakeFiles/backtester.dir/build.make
 backtester: CMakeFiles/backtester.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable backtester"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable backtester"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/backtester.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

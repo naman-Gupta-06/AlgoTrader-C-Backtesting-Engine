@@ -24,6 +24,4 @@ public:
     void processFill(const FillEvent& fill);
     
     int getTradeCount() const;
-
-    double getTotalReturn(double currentPrice) const;
 };

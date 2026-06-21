@@ -1,4 +1,4 @@
-#include "../include/strategy.hpp"
+#include "../include/sma_strategy.hpp"
 
 #include <iostream>
 

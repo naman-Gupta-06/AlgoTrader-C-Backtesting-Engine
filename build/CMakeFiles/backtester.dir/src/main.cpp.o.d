@@ -157,6 +157,7 @@ CMakeFiles/backtester.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/vector.tcc \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/bar.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/data_handler.hpp \
+ /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/sma_strategy.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/strategy.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/event_queue.hpp \
  /usr/include/c++/13/memory /usr/include/c++/13/bits/stl_tempbuf.h \
@@ -181,6 +182,9 @@ CMakeFiles/backtester.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/deque.tcc /usr/include/c++/13/bits/stl_heap.h \
  /usr/include/c++/13/bits/stl_queue.h \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/event.hpp \
+ /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/rsi_strategy.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/portfolio.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/execution_handler.hpp \
- /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/engine.hpp
+ /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/engine.hpp \
+ /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/metrics.hpp \
+ /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/backtest_result.hpp

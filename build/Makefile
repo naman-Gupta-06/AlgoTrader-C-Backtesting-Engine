@@ -249,6 +249,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/metrics.o: src/metrics.cpp.o
+.PHONY : src/metrics.o
+
+# target to build an object file
+src/metrics.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/metrics.cpp.o
+.PHONY : src/metrics.cpp.o
+
+src/metrics.i: src/metrics.cpp.i
+.PHONY : src/metrics.i
+
+# target to preprocess a source file
+src/metrics.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/metrics.cpp.i
+.PHONY : src/metrics.cpp.i
+
+src/metrics.s: src/metrics.cpp.s
+.PHONY : src/metrics.s
+
+# target to generate assembly for a file
+src/metrics.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/metrics.cpp.s
+.PHONY : src/metrics.cpp.s
+
 src/portfolio.o: src/portfolio.cpp.o
 .PHONY : src/portfolio.o
 
@@ -273,29 +297,53 @@ src/portfolio.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/portfolio.cpp.s
 .PHONY : src/portfolio.cpp.s
 
-src/strategy.o: src/strategy.cpp.o
-.PHONY : src/strategy.o
+src/rsi_strategy.o: src/rsi_strategy.cpp.o
+.PHONY : src/rsi_strategy.o
 
 # target to build an object file
-src/strategy.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/strategy.cpp.o
-.PHONY : src/strategy.cpp.o
+src/rsi_strategy.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o
+.PHONY : src/rsi_strategy.cpp.o
 
-src/strategy.i: src/strategy.cpp.i
-.PHONY : src/strategy.i
+src/rsi_strategy.i: src/rsi_strategy.cpp.i
+.PHONY : src/rsi_strategy.i
 
 # target to preprocess a source file
-src/strategy.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/strategy.cpp.i
-.PHONY : src/strategy.cpp.i
+src/rsi_strategy.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/rsi_strategy.cpp.i
+.PHONY : src/rsi_strategy.cpp.i
 
-src/strategy.s: src/strategy.cpp.s
-.PHONY : src/strategy.s
+src/rsi_strategy.s: src/rsi_strategy.cpp.s
+.PHONY : src/rsi_strategy.s
 
 # target to generate assembly for a file
-src/strategy.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/strategy.cpp.s
-.PHONY : src/strategy.cpp.s
+src/rsi_strategy.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/rsi_strategy.cpp.s
+.PHONY : src/rsi_strategy.cpp.s
+
+src/sma_strategy.o: src/sma_strategy.cpp.o
+.PHONY : src/sma_strategy.o
+
+# target to build an object file
+src/sma_strategy.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/sma_strategy.cpp.o
+.PHONY : src/sma_strategy.cpp.o
+
+src/sma_strategy.i: src/sma_strategy.cpp.i
+.PHONY : src/sma_strategy.i
+
+# target to preprocess a source file
+src/sma_strategy.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/sma_strategy.cpp.i
+.PHONY : src/sma_strategy.cpp.i
+
+src/sma_strategy.s: src/sma_strategy.cpp.s
+.PHONY : src/sma_strategy.s
+
+# target to generate assembly for a file
+src/sma_strategy.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/sma_strategy.cpp.s
+.PHONY : src/sma_strategy.cpp.s
 
 # Help Target
 help:
@@ -321,12 +369,18 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/metrics.o"
+	@echo "... src/metrics.i"
+	@echo "... src/metrics.s"
 	@echo "... src/portfolio.o"
 	@echo "... src/portfolio.i"
 	@echo "... src/portfolio.s"
-	@echo "... src/strategy.o"
-	@echo "... src/strategy.i"
-	@echo "... src/strategy.s"
+	@echo "... src/rsi_strategy.o"
+	@echo "... src/rsi_strategy.i"
+	@echo "... src/rsi_strategy.s"
+	@echo "... src/sma_strategy.o"
+	@echo "... src/sma_strategy.i"
+	@echo "... src/sma_strategy.s"
 .PHONY : help
 
 

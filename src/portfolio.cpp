@@ -44,9 +44,3 @@ void Portfolio::processFill(const FillEvent& fill) {
 int Portfolio::getTradeCount() const {
     return tradeCount;
 }
-
-double Portfolio::getTotalReturn(double currentPrice) const {
-    double finalPrice = getPortfolioValue(currentPrice);
-
-    return ((finalPrice - initialCash) / initialCash) * 100.0; 
-}

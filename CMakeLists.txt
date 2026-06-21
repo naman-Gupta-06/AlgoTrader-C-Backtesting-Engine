@@ -13,8 +13,10 @@ add_executable(
     src/main.cpp
     src/csv_reader.cpp
     src/data_handler.cpp
-    src/strategy.cpp
+    src/sma_strategy.cpp
+    src/rsi_strategy.cpp
     src/portfolio.cpp
     src/execution_handler.cpp
     src/engine.cpp
+    src/metrics.cpp
 )
