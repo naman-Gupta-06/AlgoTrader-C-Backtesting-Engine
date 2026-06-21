@@ -10,46 +10,57 @@
 #include "../include/engine.hpp"
 #include "../include/metrics.hpp"
 #include "../include/backtest_result.hpp"
+#include "../include/report.hpp"
+
+BacktestResult runBackTest(Strategy& strategy, Portfolio& portfolio, Engine& engine, 
+    const std::vector<Bar>& bars, double initialCash) {
+        strategy.calculateSignals();
+
+        engine.run();
+
+        double finalValue = portfolio.getPortfolioValue(bars.back().close);
+
+        BacktestResult result;
+
+        result.finalValue = finalValue;
+        result.returnPct = Metrics::calculateReturn(initialCash, finalValue);
+        result.pnl = Metrics::calculatePnL(initialCash, finalValue);
+        result.tradeCount = portfolio.getTradeCount();
+
+        return result;
+}
 
 int main() {
-    CSVReader reader;
-    
-    auto bars = reader.load("data/AAPL.csv");
-
     double initialCash = 10000;
 
-    EventQueue eventqueue;
-    Portfolio portfolio(initialCash, eventqueue);
+    CSVReader reader;
+    auto bars = reader.load("data/AAPL.csv");
+
     DataHandler dataHandler(bars, "AAPL");
-    ExecutionHandler executionHandler(eventqueue);
 
-    // SMAStrategy strategy(dataHandler, eventqueue, 5, 20);
-    RSIStrategy strategy(dataHandler, eventqueue, 14);
-    Engine engine(eventqueue, portfolio, executionHandler);
+    // SMA strategy 
+    EventQueue smaQueue;
+    Portfolio smaPortfolio(initialCash, smaQueue);
+    ExecutionHandler smaExecutionHandler(smaQueue);
+    SMAStrategy smaStrategy(dataHandler, smaQueue, 5, 20);
+    Engine smaEngine(smaQueue, smaPortfolio, smaExecutionHandler);
+    BacktestResult smaResult;
 
-    Metrics metrics;
-    BacktestResult result; 
+    // RSI strategy 
+    EventQueue rsiQueue;
+    Portfolio rsiPortfolio(initialCash, rsiQueue);
+    ExecutionHandler rsiExecutionHandler(rsiQueue);
+    RSIStrategy rsiStrategy(dataHandler, rsiQueue, 14);
+    Engine rsiEngine(rsiQueue, rsiPortfolio, rsiExecutionHandler);
+    BacktestResult rsiResult;
 
-    strategy.calculateSignals();
+    smaResult = runBackTest(smaStrategy, smaPortfolio, smaEngine, bars, initialCash); 
+    rsiResult = runBackTest(rsiStrategy, rsiPortfolio, rsiEngine, bars, initialCash); 
 
-    engine.run();
+    Report::printResult("SMA", smaResult);
+    Report::printResult("RSI", rsiResult);
 
-    
-    // std::cout << portfolio.getCash() << "\n";
-    // std::cout << portfolio.getShares() << "\n";
-    // std::cout << portfolio.getPortfolioValue(bars.back().close)<< "\n";
-    
-    double finalValue = portfolio.getPortfolioValue(bars.back().close);
+    Report::printComparison(smaResult, rsiResult);
 
-    result.finalValue = finalValue;
-    result.returnPct = Metrics::calculateReturn(initialCash, finalValue);
-    result.pnl = Metrics::calculatePnL(initialCash, finalValue);
-    result.tradeCount = portfolio.getTradeCount();
-
-    std::cout << "Final Value : " << result.finalValue << "\n";
-    std::cout << "Trade Count : " << result.tradeCount << "\n";
-    std::cout << "Return (%) : " << result.returnPct << "\n";
-    std::cout << "PnL : " << result.pnl << "\n";
-    
     return 0;
 }

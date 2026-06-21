@@ -24,7 +24,7 @@ void Engine::run() {
 
                 auto order = std::static_pointer_cast<OrderEvent>(event);
 
-                std::cout << order->symbol << " " << order->quantity << " " << order->direction << "\n";
+                // std::cout << order->symbol << " " << order->quantity << " " << order->direction << "\n";
                 
                 executionHandler.executeOrder(*order);
 
@@ -35,7 +35,7 @@ void Engine::run() {
                 auto fill = std::static_pointer_cast<FillEvent>(event);
 
                 portfolio.processFill(*fill);
-                std::cout << fill->direction << " @ " << fill->fillPrice << "\n";
+                // std::cout << fill->direction << " @ " << fill->fillPrice << "\n";
 
                 break;
             }

@@ -13,6 +13,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/backtester.dir/src/metrics.cpp.o.d"
   "CMakeFiles/backtester.dir/src/portfolio.cpp.o"
   "CMakeFiles/backtester.dir/src/portfolio.cpp.o.d"
+  "CMakeFiles/backtester.dir/src/report.cpp.o"
+  "CMakeFiles/backtester.dir/src/report.cpp.o.d"
   "CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o"
   "CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o.d"
   "CMakeFiles/backtester.dir/src/sma_strategy.cpp.o"

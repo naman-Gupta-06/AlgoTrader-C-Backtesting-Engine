@@ -19,4 +19,5 @@ add_executable(
     src/execution_handler.cpp
     src/engine.cpp
     src/metrics.cpp
+    src/report.cpp
 )

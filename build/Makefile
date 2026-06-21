@@ -297,6 +297,30 @@ src/portfolio.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/portfolio.cpp.s
 .PHONY : src/portfolio.cpp.s
 
+src/report.o: src/report.cpp.o
+.PHONY : src/report.o
+
+# target to build an object file
+src/report.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/report.cpp.o
+.PHONY : src/report.cpp.o
+
+src/report.i: src/report.cpp.i
+.PHONY : src/report.i
+
+# target to preprocess a source file
+src/report.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/report.cpp.i
+.PHONY : src/report.cpp.i
+
+src/report.s: src/report.cpp.s
+.PHONY : src/report.s
+
+# target to generate assembly for a file
+src/report.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/report.cpp.s
+.PHONY : src/report.cpp.s
+
 src/rsi_strategy.o: src/rsi_strategy.cpp.o
 .PHONY : src/rsi_strategy.o
 
@@ -375,6 +399,9 @@ help:
 	@echo "... src/portfolio.o"
 	@echo "... src/portfolio.i"
 	@echo "... src/portfolio.s"
+	@echo "... src/report.o"
+	@echo "... src/report.i"
+	@echo "... src/report.s"
 	@echo "... src/rsi_strategy.o"
 	@echo "... src/rsi_strategy.i"
 	@echo "... src/rsi_strategy.s"
