@@ -225,6 +225,30 @@ src/execution_handler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/execution_handler.cpp.s
 .PHONY : src/execution_handler.cpp.s
 
+src/macd_strategy.o: src/macd_strategy.cpp.o
+.PHONY : src/macd_strategy.o
+
+# target to build an object file
+src/macd_strategy.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/macd_strategy.cpp.o
+.PHONY : src/macd_strategy.cpp.o
+
+src/macd_strategy.i: src/macd_strategy.cpp.i
+.PHONY : src/macd_strategy.i
+
+# target to preprocess a source file
+src/macd_strategy.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/macd_strategy.cpp.i
+.PHONY : src/macd_strategy.cpp.i
+
+src/macd_strategy.s: src/macd_strategy.cpp.s
+.PHONY : src/macd_strategy.s
+
+# target to generate assembly for a file
+src/macd_strategy.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/macd_strategy.cpp.s
+.PHONY : src/macd_strategy.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -390,6 +414,9 @@ help:
 	@echo "... src/execution_handler.o"
 	@echo "... src/execution_handler.i"
 	@echo "... src/execution_handler.s"
+	@echo "... src/macd_strategy.o"
+	@echo "... src/macd_strategy.i"
+	@echo "... src/macd_strategy.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

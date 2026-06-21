@@ -20,4 +20,5 @@ add_executable(
     src/engine.cpp
     src/metrics.cpp
     src/report.cpp
+    src/macd_strategy.cpp
 )

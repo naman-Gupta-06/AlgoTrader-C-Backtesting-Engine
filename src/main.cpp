@@ -11,6 +11,7 @@
 #include "../include/metrics.hpp"
 #include "../include/backtest_result.hpp"
 #include "../include/report.hpp"
+#include "../include/macd_strategy.hpp"
 
 BacktestResult runBackTest(Strategy& strategy, Portfolio& portfolio, Engine& engine, 
     const std::vector<Bar>& bars, double initialCash) {
@@ -53,14 +54,29 @@ int main() {
     RSIStrategy rsiStrategy(dataHandler, rsiQueue, 14);
     Engine rsiEngine(rsiQueue, rsiPortfolio, rsiExecutionHandler);
     BacktestResult rsiResult;
+    
+    // MACD strategy 
+    EventQueue macdQueue;
+    Portfolio macdPortfolio(initialCash, macdQueue);
+    ExecutionHandler macdExecutionHandler(macdQueue);
+    MACDStrategy macdStrategy(dataHandler, macdQueue, 12, 26, 9);
+    Engine macdEngine(macdQueue, macdPortfolio, macdExecutionHandler);
+    BacktestResult macdResult;
 
     smaResult = runBackTest(smaStrategy, smaPortfolio, smaEngine, bars, initialCash); 
     rsiResult = runBackTest(rsiStrategy, rsiPortfolio, rsiEngine, bars, initialCash); 
+    macdResult = runBackTest(macdStrategy, macdPortfolio, macdEngine, bars, initialCash); 
 
-    Report::printResult("SMA", smaResult);
-    Report::printResult("RSI", rsiResult);
+    std::vector<StrategyResult> results;
+    results.push_back({"SMA", smaResult});
+    results.push_back({"RSI", rsiResult});
+    results.push_back({"MACD", macdResult});
 
-    Report::printComparison(smaResult, rsiResult);
+    // Report::printResult("SMA", smaResult);
+    // Report::printResult("RSI", rsiResult);
+    // Report::printResult("MACD", macdResult);
+
+    Report::printComparison(results);
 
     return 0;
 }
