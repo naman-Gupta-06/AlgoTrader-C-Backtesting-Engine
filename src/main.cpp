@@ -2,34 +2,18 @@
 
 #include "../include/csv_reader.hpp"
 #include "../include/data_handler.hpp"
+
 #include "../include/sma_strategy.hpp"
 #include "../include/rsi_strategy.hpp"
+#include "../include/macd_strategy.hpp"
+
 #include "../include/portfolio.hpp"
 #include "../include/event_queue.hpp"
 #include "../include/execution_handler.hpp"
 #include "../include/engine.hpp"
-#include "../include/metrics.hpp"
-#include "../include/backtest_result.hpp"
+
 #include "../include/report.hpp"
-#include "../include/macd_strategy.hpp"
-
-BacktestResult runBackTest(Strategy& strategy, Portfolio& portfolio, Engine& engine, 
-    const std::vector<Bar>& bars, double initialCash) {
-        strategy.calculateSignals();
-
-        engine.run();
-
-        double finalValue = portfolio.getPortfolioValue(bars.back().close);
-
-        BacktestResult result;
-
-        result.finalValue = finalValue;
-        result.returnPct = Metrics::calculateReturn(initialCash, finalValue);
-        result.pnl = Metrics::calculatePnL(initialCash, finalValue);
-        result.tradeCount = portfolio.getTradeCount();
-
-        return result;
-}
+#include "../include/backtester.hpp"
 
 int main() {
     double initialCash = 10000;
@@ -72,11 +56,10 @@ int main() {
     results.push_back({"RSI", rsiResult});
     results.push_back({"MACD", macdResult});
 
-    // Report::printResult("SMA", smaResult);
-    // Report::printResult("RSI", rsiResult);
-    // Report::printResult("MACD", macdResult);
+    Report::printResult("SMA", smaResult);
+    Report::printResult("RSI", rsiResult);
+    Report::printResult("MACD", macdResult);
 
     Report::printComparison(results);
-
-    return 0;
+   return 0;
 }

@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/backtester.cpp" "CMakeFiles/backtester.dir/src/backtester.cpp.o" "gcc" "CMakeFiles/backtester.dir/src/backtester.cpp.o.d"
   "/media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/csv_reader.cpp" "CMakeFiles/backtester.dir/src/csv_reader.cpp.o" "gcc" "CMakeFiles/backtester.dir/src/csv_reader.cpp.o.d"
   "/media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/data_handler.cpp" "CMakeFiles/backtester.dir/src/data_handler.cpp.o" "gcc" "CMakeFiles/backtester.dir/src/data_handler.cpp.o.d"
   "/media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/engine.cpp" "CMakeFiles/backtester.dir/src/engine.cpp.o" "gcc" "CMakeFiles/backtester.dir/src/engine.cpp.o.d"

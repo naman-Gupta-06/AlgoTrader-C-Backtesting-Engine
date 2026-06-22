@@ -129,6 +129,30 @@ backtester/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/build
 .PHONY : backtester/fast
 
+src/backtester.o: src/backtester.cpp.o
+.PHONY : src/backtester.o
+
+# target to build an object file
+src/backtester.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/backtester.cpp.o
+.PHONY : src/backtester.cpp.o
+
+src/backtester.i: src/backtester.cpp.i
+.PHONY : src/backtester.i
+
+# target to preprocess a source file
+src/backtester.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/backtester.cpp.i
+.PHONY : src/backtester.cpp.i
+
+src/backtester.s: src/backtester.cpp.s
+.PHONY : src/backtester.s
+
+# target to generate assembly for a file
+src/backtester.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/backtester.cpp.s
+.PHONY : src/backtester.cpp.s
+
 src/csv_reader.o: src/csv_reader.cpp.o
 .PHONY : src/csv_reader.o
 
@@ -402,6 +426,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... backtester"
+	@echo "... src/backtester.o"
+	@echo "... src/backtester.i"
+	@echo "... src/backtester.s"
 	@echo "... src/csv_reader.o"
 	@echo "... src/csv_reader.i"
 	@echo "... src/csv_reader.s"

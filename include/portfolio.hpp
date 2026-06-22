@@ -1,7 +1,10 @@
 #pragma once
+
 #include "event.hpp"
 #include "portfolio.hpp"
 #include "event_queue.hpp"
+
+#include <vector>
 
 class Portfolio {
 private:
@@ -9,7 +12,13 @@ private:
     double cash;
     int shares;
     int tradeCount;
+    double entryPrice;
+    bool inPosition;
+    
     EventQueue& eventqueue;
+    std::vector<double> equityCurve;
+    std::vector<double> tradePnLs;
+
 
 public:
     explicit Portfolio(double initialCash, EventQueue& eventqueue);
@@ -24,4 +33,8 @@ public:
     void processFill(const FillEvent& fill);
     
     int getTradeCount() const;
+
+    const std::vector<double>& getEquityCurve() const;
+
+    const std::vector<double>& getTradePnLs() const;
 };

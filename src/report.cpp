@@ -11,7 +11,15 @@ void Report::printResult(const std::string& strategyName, const BacktestResult& 
 
     std::cout << "Return (%) : " << result.returnPct << "\n";
 
-    std::cout << "PnL : " << result.pnl << "\n\n";
+    std::cout << "PnL : " << result.pnl << "\n";
+
+    std::cout << "Max Drawdown (%) : " << result.maxDrawdown << "\n";
+
+    std::cout << "Win Rate (%) : " << result.winRate << "\n";
+
+    std::cout << "Average Trade PnL : " << result.averageTradePnL << "\n";
+
+    std::cout << "Sharpe Ratio : " << result.sharpeRatio << "\n\n";
 }
 
 void Report::printComparison(const std::vector<StrategyResult>& results) {

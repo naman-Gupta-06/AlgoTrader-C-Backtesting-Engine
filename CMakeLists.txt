@@ -11,14 +11,19 @@ add_executable(
     backtester
 
     src/main.cpp
+
     src/csv_reader.cpp
     src/data_handler.cpp
+
     src/sma_strategy.cpp
     src/rsi_strategy.cpp
+    src/macd_strategy.cpp
+
     src/portfolio.cpp
     src/execution_handler.cpp
     src/engine.cpp
+
     src/metrics.cpp
     src/report.cpp
-    src/macd_strategy.cpp
+    src/backtester.cpp
 )

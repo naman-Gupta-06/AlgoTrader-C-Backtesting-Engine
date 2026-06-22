@@ -2,7 +2,8 @@
 #include "../include/portfolio.hpp"
 
 Portfolio::Portfolio(double initialCash, EventQueue& eventqueue) 
-         : initialCash(initialCash), cash(initialCash), shares(0), eventqueue(eventqueue), tradeCount(0) {}
+         : initialCash(initialCash), cash(initialCash), shares(0), 
+           eventqueue(eventqueue), entryPrice(0.0), tradeCount(0) {}
 
 double Portfolio::getCash() const {
     return cash;
@@ -29,18 +30,36 @@ void Portfolio::processFill(const FillEvent& fill) {
             return;
         }
 
+        entryPrice = fill.fillPrice;
+
         cash -= fill.quantity * fill.fillPrice;
         shares += fill.quantity;
+        
     } else if(fill.direction == "SELL") {
         if(fill.quantity > shares) {
             std::cerr << "NOT ENOUGH SHARES TO SELL\n";
+            return;
         }
+
+        double tradePnL = (fill.fillPrice - entryPrice) * fill.quantity;
+        
+        tradePnLs.push_back(tradePnL);
 
         shares -= fill.quantity;
         cash += fill.quantity * fill.fillPrice;
     }
+
+    equityCurve.push_back(cash + shares * fill.fillPrice);
 }
 
 int Portfolio::getTradeCount() const {
     return tradeCount;
+}
+
+const std::vector<double>& Portfolio::getEquityCurve() const {
+    return equityCurve;
+}
+
+const std::vector<double>& Portfolio::getTradePnLs() const {
+    return tradePnLs;
 }

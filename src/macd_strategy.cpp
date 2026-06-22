@@ -66,13 +66,13 @@ void MACDStrategy::calculateSignals() {
 
     for(size_t i = 1; i < macd.size(); i++) {
         if(macd[i-1] <= signal[i-1] && macd[i] > signal[i] && !inPosition) {
-            std::cout << "MACD BUY @ " << bars[i].close << "\n";
+            // std::cout << "MACD BUY @ " << bars[i].close << "\n";
             eventqueue.push(std::make_shared<SignalEvent>(dataHandler.getSymbol(), "BUY", 0, 1.0, bars[i].close));
             inPosition = true;
         }
         
         else if(macd[i-1] >= signal[i-1] && macd[i] < signal[i] && inPosition) {
-            std::cout << "MACD SELL @ " << bars[i].close << "\n";
+            // std::cout << "MACD SELL @ " << bars[i].close << "\n";
             eventqueue.push(std::make_shared<SignalEvent>(dataHandler.getSymbol(), "SELL", 0, 1.0, bars[i].close));
             inPosition = false;
         }
