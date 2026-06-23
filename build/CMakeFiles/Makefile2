@@ -64,15 +64,34 @@ CMAKE_BINARY_DIR = /media/naman-gupta/new-volume/College/prep/Event_backend_engi
 
 # The main recursive "all" target.
 all: CMakeFiles/backtester.dir/all
+all: CMakeFiles/server.dir/all
+all: _deps/crow-build/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
-preinstall:
+preinstall: _deps/crow-build/preinstall
 .PHONY : preinstall
 
 # The main recursive "clean" target.
 clean: CMakeFiles/backtester.dir/clean
+clean: CMakeFiles/server.dir/clean
+clean: _deps/crow-build/clean
 .PHONY : clean
+
+#=============================================================================
+# Directory level rules for directory _deps/crow-build
+
+# Recursive "all" directory target.
+_deps/crow-build/all:
+.PHONY : _deps/crow-build/all
+
+# Recursive "preinstall" directory target.
+_deps/crow-build/preinstall:
+.PHONY : _deps/crow-build/preinstall
+
+# Recursive "clean" directory target.
+_deps/crow-build/clean: _deps/crow-build/CMakeFiles/uninstall.dir/clean
+.PHONY : _deps/crow-build/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/backtester.dir
@@ -99,6 +118,58 @@ backtester: CMakeFiles/backtester.dir/rule
 CMakeFiles/backtester.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/clean
 .PHONY : CMakeFiles/backtester.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/server.dir
+
+# All Build rule for target.
+CMakeFiles/server.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num=14,15,16,17,18,19,20,21,22,23,24,25,26,27 "Built target server"
+.PHONY : CMakeFiles/server.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/server.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles 14
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/server.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles 0
+.PHONY : CMakeFiles/server.dir/rule
+
+# Convenience name for target.
+server: CMakeFiles/server.dir/rule
+.PHONY : server
+
+# clean rule for target.
+CMakeFiles/server.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/clean
+.PHONY : CMakeFiles/server.dir/clean
+
+#=============================================================================
+# Target rules for target _deps/crow-build/CMakeFiles/uninstall.dir
+
+# All Build rule for target.
+_deps/crow-build/CMakeFiles/uninstall.dir/all:
+	$(MAKE) $(MAKESILENT) -f _deps/crow-build/CMakeFiles/uninstall.dir/build.make _deps/crow-build/CMakeFiles/uninstall.dir/depend
+	$(MAKE) $(MAKESILENT) -f _deps/crow-build/CMakeFiles/uninstall.dir/build.make _deps/crow-build/CMakeFiles/uninstall.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles --progress-num= "Built target uninstall"
+.PHONY : _deps/crow-build/CMakeFiles/uninstall.dir/all
+
+# Build rule for subdir invocation for target.
+_deps/crow-build/CMakeFiles/uninstall.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles 0
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/crow-build/CMakeFiles/uninstall.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CMakeFiles 0
+.PHONY : _deps/crow-build/CMakeFiles/uninstall.dir/rule
+
+# Convenience name for target.
+uninstall: _deps/crow-build/CMakeFiles/uninstall.dir/rule
+.PHONY : uninstall
+
+# clean rule for target.
+_deps/crow-build/CMakeFiles/uninstall.dir/clean:
+	$(MAKE) $(MAKESILENT) -f _deps/crow-build/CMakeFiles/uninstall.dir/build.make _deps/crow-build/CMakeFiles/uninstall.dir/clean
+.PHONY : _deps/crow-build/CMakeFiles/uninstall.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

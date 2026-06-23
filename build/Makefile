@@ -65,6 +65,26 @@ CMAKE_BINARY_DIR = /media/naman-gupta/new-volume/College/prep/Event_backend_engi
 #=============================================================================
 # Targets provided globally by CMake.
 
+# Special rule for the target package
+package: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Run CPack packaging tool..."
+	/usr/bin/cpack --config ./CPackConfig.cmake
+.PHONY : package
+
+# Special rule for the target package
+package/fast: package
+.PHONY : package/fast
+
+# Special rule for the target package_source
+package_source:
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Run CPack packaging tool for source..."
+	/usr/bin/cpack --config ./CPackSourceConfig.cmake /media/naman-gupta/new-volume/College/prep/Event_backend_engine/build/CPackSourceConfig.cmake
+.PHONY : package_source
+
+# Special rule for the target package_source
+package_source/fast: package_source
+.PHONY : package_source/fast
+
 # Special rule for the target edit_cache
 edit_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "No interactive CMake dialog available..."
@@ -84,6 +104,51 @@ rebuild_cache:
 # Special rule for the target rebuild_cache
 rebuild_cache/fast: rebuild_cache
 .PHONY : rebuild_cache/fast
+
+# Special rule for the target list_install_components
+list_install_components:
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Available install components are: \"Unspecified\""
+.PHONY : list_install_components
+
+# Special rule for the target list_install_components
+list_install_components/fast: list_install_components
+.PHONY : list_install_components/fast
+
+# Special rule for the target install
+install: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
+	/usr/bin/cmake -P cmake_install.cmake
+.PHONY : install
+
+# Special rule for the target install
+install/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
+	/usr/bin/cmake -P cmake_install.cmake
+.PHONY : install/fast
+
+# Special rule for the target install/local
+install/local: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+.PHONY : install/local
+
+# Special rule for the target install/local
+install/local/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+.PHONY : install/local/fast
+
+# Special rule for the target install/strip
+install/strip: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+.PHONY : install/strip
+
+# Special rule for the target install/strip
+install/strip/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+.PHONY : install/strip/fast
 
 # The main all target
 all: cmake_check_build_system
@@ -129,12 +194,63 @@ backtester/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/build
 .PHONY : backtester/fast
 
+#=============================================================================
+# Target rules for targets named server
+
+# Build rule for target.
+server: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 server
+.PHONY : server
+
+# fast build rule for target.
+server/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/build
+.PHONY : server/fast
+
+#=============================================================================
+# Target rules for targets named uninstall
+
+# Build rule for target.
+uninstall: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 uninstall
+.PHONY : uninstall
+
+# fast build rule for target.
+uninstall/fast:
+	$(MAKE) $(MAKESILENT) -f _deps/crow-build/CMakeFiles/uninstall.dir/build.make _deps/crow-build/CMakeFiles/uninstall.dir/build
+.PHONY : uninstall/fast
+
+src/api/api_service.o: src/api/api_service.cpp.o
+.PHONY : src/api/api_service.o
+
+# target to build an object file
+src/api/api_service.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/api/api_service.cpp.o
+.PHONY : src/api/api_service.cpp.o
+
+src/api/api_service.i: src/api/api_service.cpp.i
+.PHONY : src/api/api_service.i
+
+# target to preprocess a source file
+src/api/api_service.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/api/api_service.cpp.i
+.PHONY : src/api/api_service.cpp.i
+
+src/api/api_service.s: src/api/api_service.cpp.s
+.PHONY : src/api/api_service.s
+
+# target to generate assembly for a file
+src/api/api_service.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/api/api_service.cpp.s
+.PHONY : src/api/api_service.cpp.s
+
 src/backtester.o: src/backtester.cpp.o
 .PHONY : src/backtester.o
 
 # target to build an object file
 src/backtester.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/backtester.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/backtester.cpp.o
 .PHONY : src/backtester.cpp.o
 
 src/backtester.i: src/backtester.cpp.i
@@ -143,6 +259,7 @@ src/backtester.i: src/backtester.cpp.i
 # target to preprocess a source file
 src/backtester.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/backtester.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/backtester.cpp.i
 .PHONY : src/backtester.cpp.i
 
 src/backtester.s: src/backtester.cpp.s
@@ -151,6 +268,7 @@ src/backtester.s: src/backtester.cpp.s
 # target to generate assembly for a file
 src/backtester.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/backtester.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/backtester.cpp.s
 .PHONY : src/backtester.cpp.s
 
 src/csv_reader.o: src/csv_reader.cpp.o
@@ -159,6 +277,7 @@ src/csv_reader.o: src/csv_reader.cpp.o
 # target to build an object file
 src/csv_reader.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/csv_reader.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/csv_reader.cpp.o
 .PHONY : src/csv_reader.cpp.o
 
 src/csv_reader.i: src/csv_reader.cpp.i
@@ -167,6 +286,7 @@ src/csv_reader.i: src/csv_reader.cpp.i
 # target to preprocess a source file
 src/csv_reader.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/csv_reader.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/csv_reader.cpp.i
 .PHONY : src/csv_reader.cpp.i
 
 src/csv_reader.s: src/csv_reader.cpp.s
@@ -175,6 +295,7 @@ src/csv_reader.s: src/csv_reader.cpp.s
 # target to generate assembly for a file
 src/csv_reader.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/csv_reader.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/csv_reader.cpp.s
 .PHONY : src/csv_reader.cpp.s
 
 src/data_handler.o: src/data_handler.cpp.o
@@ -183,6 +304,7 @@ src/data_handler.o: src/data_handler.cpp.o
 # target to build an object file
 src/data_handler.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/data_handler.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/data_handler.cpp.o
 .PHONY : src/data_handler.cpp.o
 
 src/data_handler.i: src/data_handler.cpp.i
@@ -191,6 +313,7 @@ src/data_handler.i: src/data_handler.cpp.i
 # target to preprocess a source file
 src/data_handler.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/data_handler.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/data_handler.cpp.i
 .PHONY : src/data_handler.cpp.i
 
 src/data_handler.s: src/data_handler.cpp.s
@@ -199,6 +322,7 @@ src/data_handler.s: src/data_handler.cpp.s
 # target to generate assembly for a file
 src/data_handler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/data_handler.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/data_handler.cpp.s
 .PHONY : src/data_handler.cpp.s
 
 src/engine.o: src/engine.cpp.o
@@ -207,6 +331,7 @@ src/engine.o: src/engine.cpp.o
 # target to build an object file
 src/engine.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/engine.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/engine.cpp.o
 .PHONY : src/engine.cpp.o
 
 src/engine.i: src/engine.cpp.i
@@ -215,6 +340,7 @@ src/engine.i: src/engine.cpp.i
 # target to preprocess a source file
 src/engine.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/engine.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/engine.cpp.i
 .PHONY : src/engine.cpp.i
 
 src/engine.s: src/engine.cpp.s
@@ -223,6 +349,7 @@ src/engine.s: src/engine.cpp.s
 # target to generate assembly for a file
 src/engine.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/engine.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/engine.cpp.s
 .PHONY : src/engine.cpp.s
 
 src/execution_handler.o: src/execution_handler.cpp.o
@@ -231,6 +358,7 @@ src/execution_handler.o: src/execution_handler.cpp.o
 # target to build an object file
 src/execution_handler.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/execution_handler.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/execution_handler.cpp.o
 .PHONY : src/execution_handler.cpp.o
 
 src/execution_handler.i: src/execution_handler.cpp.i
@@ -239,6 +367,7 @@ src/execution_handler.i: src/execution_handler.cpp.i
 # target to preprocess a source file
 src/execution_handler.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/execution_handler.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/execution_handler.cpp.i
 .PHONY : src/execution_handler.cpp.i
 
 src/execution_handler.s: src/execution_handler.cpp.s
@@ -247,6 +376,7 @@ src/execution_handler.s: src/execution_handler.cpp.s
 # target to generate assembly for a file
 src/execution_handler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/execution_handler.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/execution_handler.cpp.s
 .PHONY : src/execution_handler.cpp.s
 
 src/macd_strategy.o: src/macd_strategy.cpp.o
@@ -255,6 +385,7 @@ src/macd_strategy.o: src/macd_strategy.cpp.o
 # target to build an object file
 src/macd_strategy.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/macd_strategy.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/macd_strategy.cpp.o
 .PHONY : src/macd_strategy.cpp.o
 
 src/macd_strategy.i: src/macd_strategy.cpp.i
@@ -263,6 +394,7 @@ src/macd_strategy.i: src/macd_strategy.cpp.i
 # target to preprocess a source file
 src/macd_strategy.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/macd_strategy.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/macd_strategy.cpp.i
 .PHONY : src/macd_strategy.cpp.i
 
 src/macd_strategy.s: src/macd_strategy.cpp.s
@@ -271,6 +403,7 @@ src/macd_strategy.s: src/macd_strategy.cpp.s
 # target to generate assembly for a file
 src/macd_strategy.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/macd_strategy.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/macd_strategy.cpp.s
 .PHONY : src/macd_strategy.cpp.s
 
 src/main.o: src/main.cpp.o
@@ -303,6 +436,7 @@ src/metrics.o: src/metrics.cpp.o
 # target to build an object file
 src/metrics.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/metrics.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/metrics.cpp.o
 .PHONY : src/metrics.cpp.o
 
 src/metrics.i: src/metrics.cpp.i
@@ -311,6 +445,7 @@ src/metrics.i: src/metrics.cpp.i
 # target to preprocess a source file
 src/metrics.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/metrics.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/metrics.cpp.i
 .PHONY : src/metrics.cpp.i
 
 src/metrics.s: src/metrics.cpp.s
@@ -319,6 +454,7 @@ src/metrics.s: src/metrics.cpp.s
 # target to generate assembly for a file
 src/metrics.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/metrics.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/metrics.cpp.s
 .PHONY : src/metrics.cpp.s
 
 src/portfolio.o: src/portfolio.cpp.o
@@ -327,6 +463,7 @@ src/portfolio.o: src/portfolio.cpp.o
 # target to build an object file
 src/portfolio.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/portfolio.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/portfolio.cpp.o
 .PHONY : src/portfolio.cpp.o
 
 src/portfolio.i: src/portfolio.cpp.i
@@ -335,6 +472,7 @@ src/portfolio.i: src/portfolio.cpp.i
 # target to preprocess a source file
 src/portfolio.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/portfolio.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/portfolio.cpp.i
 .PHONY : src/portfolio.cpp.i
 
 src/portfolio.s: src/portfolio.cpp.s
@@ -343,6 +481,7 @@ src/portfolio.s: src/portfolio.cpp.s
 # target to generate assembly for a file
 src/portfolio.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/portfolio.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/portfolio.cpp.s
 .PHONY : src/portfolio.cpp.s
 
 src/report.o: src/report.cpp.o
@@ -351,6 +490,7 @@ src/report.o: src/report.cpp.o
 # target to build an object file
 src/report.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/report.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/report.cpp.o
 .PHONY : src/report.cpp.o
 
 src/report.i: src/report.cpp.i
@@ -359,6 +499,7 @@ src/report.i: src/report.cpp.i
 # target to preprocess a source file
 src/report.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/report.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/report.cpp.i
 .PHONY : src/report.cpp.i
 
 src/report.s: src/report.cpp.s
@@ -367,6 +508,7 @@ src/report.s: src/report.cpp.s
 # target to generate assembly for a file
 src/report.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/report.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/report.cpp.s
 .PHONY : src/report.cpp.s
 
 src/rsi_strategy.o: src/rsi_strategy.cpp.o
@@ -375,6 +517,7 @@ src/rsi_strategy.o: src/rsi_strategy.cpp.o
 # target to build an object file
 src/rsi_strategy.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/rsi_strategy.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/rsi_strategy.cpp.o
 .PHONY : src/rsi_strategy.cpp.o
 
 src/rsi_strategy.i: src/rsi_strategy.cpp.i
@@ -383,6 +526,7 @@ src/rsi_strategy.i: src/rsi_strategy.cpp.i
 # target to preprocess a source file
 src/rsi_strategy.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/rsi_strategy.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/rsi_strategy.cpp.i
 .PHONY : src/rsi_strategy.cpp.i
 
 src/rsi_strategy.s: src/rsi_strategy.cpp.s
@@ -391,7 +535,32 @@ src/rsi_strategy.s: src/rsi_strategy.cpp.s
 # target to generate assembly for a file
 src/rsi_strategy.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/rsi_strategy.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/rsi_strategy.cpp.s
 .PHONY : src/rsi_strategy.cpp.s
+
+src/server.o: src/server.cpp.o
+.PHONY : src/server.o
+
+# target to build an object file
+src/server.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/server.cpp.o
+.PHONY : src/server.cpp.o
+
+src/server.i: src/server.cpp.i
+.PHONY : src/server.i
+
+# target to preprocess a source file
+src/server.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/server.cpp.i
+.PHONY : src/server.cpp.i
+
+src/server.s: src/server.cpp.s
+.PHONY : src/server.s
+
+# target to generate assembly for a file
+src/server.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/server.cpp.s
+.PHONY : src/server.cpp.s
 
 src/sma_strategy.o: src/sma_strategy.cpp.o
 .PHONY : src/sma_strategy.o
@@ -399,6 +568,7 @@ src/sma_strategy.o: src/sma_strategy.cpp.o
 # target to build an object file
 src/sma_strategy.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/sma_strategy.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/sma_strategy.cpp.o
 .PHONY : src/sma_strategy.cpp.o
 
 src/sma_strategy.i: src/sma_strategy.cpp.i
@@ -407,6 +577,7 @@ src/sma_strategy.i: src/sma_strategy.cpp.i
 # target to preprocess a source file
 src/sma_strategy.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/sma_strategy.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/sma_strategy.cpp.i
 .PHONY : src/sma_strategy.cpp.i
 
 src/sma_strategy.s: src/sma_strategy.cpp.s
@@ -415,6 +586,7 @@ src/sma_strategy.s: src/sma_strategy.cpp.s
 # target to generate assembly for a file
 src/sma_strategy.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/backtester.dir/build.make CMakeFiles/backtester.dir/src/sma_strategy.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/sma_strategy.cpp.s
 .PHONY : src/sma_strategy.cpp.s
 
 # Help Target
@@ -424,8 +596,19 @@ help:
 	@echo "... clean"
 	@echo "... depend"
 	@echo "... edit_cache"
+	@echo "... install"
+	@echo "... install/local"
+	@echo "... install/strip"
+	@echo "... list_install_components"
+	@echo "... package"
+	@echo "... package_source"
 	@echo "... rebuild_cache"
+	@echo "... uninstall"
 	@echo "... backtester"
+	@echo "... server"
+	@echo "... src/api/api_service.o"
+	@echo "... src/api/api_service.i"
+	@echo "... src/api/api_service.s"
 	@echo "... src/backtester.o"
 	@echo "... src/backtester.i"
 	@echo "... src/backtester.s"
@@ -459,6 +642,9 @@ help:
 	@echo "... src/rsi_strategy.o"
 	@echo "... src/rsi_strategy.i"
 	@echo "... src/rsi_strategy.s"
+	@echo "... src/server.o"
+	@echo "... src/server.i"
+	@echo "... src/server.s"
 	@echo "... src/sma_strategy.o"
 	@echo "... src/sma_strategy.i"
 	@echo "... src/sma_strategy.s"

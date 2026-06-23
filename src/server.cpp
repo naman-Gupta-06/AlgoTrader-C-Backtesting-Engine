@@ -1,0 +1,49 @@
+#include <crow.h>
+
+#include "api/api_service.hpp"
+
+int main() {
+    crow::SimpleApp app;
+
+    CROW_ROUTE(app, "/") ([]() {
+        return "Backtester API";
+    });
+
+    CROW_ROUTE(app, "/results") ([]() {
+        auto result = getSMAResult();
+
+        crow::json::wvalue response;
+
+        response["metrics"]["finalValue"] =
+        result.finalValue;
+
+        response["metrics"]["returnPct"] =
+            result.returnPct;
+
+        response["metrics"]["pnl"] =
+            result.pnl;
+
+        response["metrics"]["maxDrawdown"] =
+            result.maxDrawdown;
+
+        response["metrics"]["winRate"] =
+            result.winRate;
+
+        response["metrics"]["averageTradePnL"] =
+            result.averageTradePnL;
+
+        response["metrics"]["sharpeRatio"] =
+            result.sharpeRatio;
+
+        response["metrics"]["tradeCount"] =
+            result.tradeCount;
+
+        for(size_t i = 0; i < result.equityCurve.size(); i++) {
+            response["equityCurve"][i] = result.equityCurve[i];
+        }
+
+        return response;
+    });
+    
+    app.port(8080).run();
+}

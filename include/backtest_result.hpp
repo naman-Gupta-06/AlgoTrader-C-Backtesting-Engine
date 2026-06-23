@@ -1,5 +1,7 @@
 #pragma once
 
+#include <vector>
+
 struct BacktestResult {
     double finalValue;
     double returnPct;
@@ -9,4 +11,6 @@ struct BacktestResult {
     double winRate;
     double averageTradePnL;
     double sharpeRatio;
+
+    std::vector<double> equityCurve;
 };
