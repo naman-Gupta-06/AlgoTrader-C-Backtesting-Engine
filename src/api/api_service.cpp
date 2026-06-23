@@ -4,6 +4,8 @@
 #include "../../include/data_handler.hpp"
 
 #include "../../include/sma_strategy.hpp"
+#include "../../include/rsi_strategy.hpp"
+#include "../../include/macd_strategy.hpp"
 
 #include "../../include/portfolio.hpp"
 #include "../../include/event_queue.hpp"
@@ -30,4 +32,44 @@ BacktestResult getSMAResult() {
     BacktestResult smaResult = runBackTest(smaStrategy, smaPortfolio, smaEngine, bars, initialCash);    
 
     return smaResult;
+}
+
+BacktestResult getRSIResult() {
+    double initialCash = 10000;
+
+    CSVReader reader;
+    auto bars = reader.load("data/AAPL.csv");
+
+    DataHandler dataHandler(bars, "AAPL");
+
+    // RSI strategy 
+    EventQueue rsiQueue;
+    Portfolio rsiPortfolio(initialCash, rsiQueue);
+    ExecutionHandler rsiExecutionHandler(rsiQueue);
+    RSIStrategy rsiStrategy(dataHandler, rsiQueue, 14);
+    Engine rsiEngine(rsiQueue, rsiPortfolio, rsiExecutionHandler);
+
+    BacktestResult rsiResult = runBackTest(rsiStrategy, rsiPortfolio, rsiEngine, bars, initialCash);
+
+    return rsiResult;    
+}
+
+BacktestResult getMACDResult() {
+    double initialCash = 10000;
+
+    CSVReader reader;
+    auto bars = reader.load("data/AAPL.csv");
+
+    DataHandler dataHandler(bars, "AAPL");
+
+    // MACD strategy 
+    EventQueue macdQueue;
+    Portfolio macdPortfolio(initialCash, macdQueue);
+    ExecutionHandler macdExecutionHandler(macdQueue);
+    MACDStrategy macdStrategy(dataHandler, macdQueue, 12, 26, 9);
+    Engine macdEngine(macdQueue, macdPortfolio, macdExecutionHandler);
+
+    BacktestResult macdResult = runBackTest(macdStrategy, macdPortfolio, macdEngine, bars, initialCash);
+
+    return macdResult;    
 }

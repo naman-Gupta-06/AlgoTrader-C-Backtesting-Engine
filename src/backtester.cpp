@@ -20,6 +20,7 @@ BacktestResult runBackTest(Strategy& strategy, Portfolio& portfolio, Engine& eng
         result.averageTradePnL = Metrics::calculateAverageTradePnL(portfolio.getTradePnLs());
         result.sharpeRatio = Metrics::calculateSharpeRatio(portfolio.getEquityCurve());
         result.equityCurve = portfolio.getEquityCurve();
-
+        result.tradePnLs = portfolio.getTradePnLs();
+        
         return result;
 }

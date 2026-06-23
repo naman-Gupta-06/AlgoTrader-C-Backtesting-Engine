@@ -13,4 +13,5 @@ struct BacktestResult {
     double sharpeRatio;
 
     std::vector<double> equityCurve;
+    std::vector<double> tradePnLs;
 };
