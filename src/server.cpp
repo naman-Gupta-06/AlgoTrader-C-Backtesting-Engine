@@ -1,9 +1,20 @@
 #include <crow.h>
 
 #include "api/api_service.hpp"
+#include <crow/middlewares/cors.h>
 
 int main() {
-    crow::SimpleApp app;
+    crow::App<crow::CORSHandler> app;
+
+    auto& cors = app.get_middleware<crow::CORSHandler>();
+
+    cors.global()
+        .origin("*")
+        .headers("Content-Type")
+        .methods(
+            crow::HTTPMethod::GET,
+            crow::HTTPMethod::POST
+        );
 
     CROW_ROUTE(app, "/") ([]() {
         return "Backtester API";
