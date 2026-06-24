@@ -1,32 +1,33 @@
 import MetricCard from "./MetricCard";
 
 function MetricsBar({ metrics }) {
+    const returnIsPositive = metrics.returnPct >= 0;
+
     return (
-        <div
-            style={{
-                display: "flex",
-                gap: "16px",
-                flexWrap: "wrap"
-            }}
-        >
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <MetricCard
                 title="Final Value"
-                value={metrics.finalValue}
+                value={`$${metrics.finalValue.toFixed(2)}`}
+                sub="Portfolio NAV"
+                accent="blue"
             />
-
             <MetricCard
-                title="Return %"
-                value={metrics.returnPct}
+                title="Total Return"
+                value={`${returnIsPositive ? "+" : ""}${metrics.returnPct.toFixed(2)}%`}
+                sub={returnIsPositive ? "Profitable run" : "Loss run"}
+                accent={returnIsPositive ? "green" : "red"}
             />
-
             <MetricCard
                 title="Sharpe Ratio"
-                value={metrics.sharpeRatio}
+                value={metrics.sharpeRatio.toFixed(2)}
+                sub="Risk-adjusted return"
+                accent={metrics.sharpeRatio >= 1 ? "green" : metrics.sharpeRatio >= 0 ? "amber" : "red"}
             />
-
             <MetricCard
                 title="Win Rate"
-                value={metrics.winRate}
+                value={`${metrics.winRate.toFixed(1)}%`}
+                sub="Winning trades"
+                accent={metrics.winRate >= 55 ? "green" : metrics.winRate >= 45 ? "amber" : "red"}
             />
         </div>
     );
