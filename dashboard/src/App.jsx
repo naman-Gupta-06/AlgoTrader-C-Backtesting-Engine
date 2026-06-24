@@ -9,14 +9,26 @@ import { runBacktest } from "./services/api";
 
 import TradeList from "./components/TradeList";
 
+import StrategyControls from "./components/StrategyControls";
+
 function App() {
     const [data, setData] = useState(null);
     const [strategy, setStrategy] = useState("SMA");
+    const [params, setParams] = useState({
+        shortPeriod: 5,
+        longPeriod: 20,
+
+        period: 14,
+
+        fastPeriod: 12,
+        slowPeriod: 26,
+        signalPeriod: 9
+    });
 
 
     async function handleRun() {
         try {
-            const result = await runBacktest(strategy);
+            const result = await runBacktest(strategy, params);
 
             setData(result);
 
@@ -28,10 +40,21 @@ function App() {
     }
 
     useEffect(() => {
-        getResults()
-            .then(setData)
-            .catch(console.error);
-    }, []);
+        runBacktest("SMA",
+        {
+            shortPeriod: 5,
+            longPeriod: 20,
+
+            period: 14,
+
+            fastPeriod: 12,
+            slowPeriod: 26,
+            signalPeriod: 9
+        }
+    )
+    .then(setData)
+    .catch(console.error);
+        }, []);
 
     if (!data) {
         return <h1>Loading...</h1>;
@@ -52,6 +75,12 @@ function App() {
         <EquityChart equityCurve={data.equityCurve} />
 
         <TradeList tradePnLs={data.tradePnLs} />
+
+        <StrategyControls
+            strategy={strategy}
+            params={params}
+            setParams={setParams}
+        />
     </div>
     );
 }

@@ -14,7 +14,7 @@
 
 #include "../../include/backtester.hpp"
 
-BacktestResult getSMAResult() {
+BacktestResult getSMAResult(int shortPeriod, int longPeriod) {
     double initialCash = 10000;
 
     CSVReader reader;
@@ -26,7 +26,7 @@ BacktestResult getSMAResult() {
     EventQueue smaQueue;
     Portfolio smaPortfolio(initialCash, smaQueue);
     ExecutionHandler smaExecutionHandler(smaQueue);
-    SMAStrategy smaStrategy(dataHandler, smaQueue, 5, 20);
+    SMAStrategy smaStrategy(dataHandler, smaQueue, shortPeriod, longPeriod);
     Engine smaEngine(smaQueue, smaPortfolio, smaExecutionHandler);
 
     BacktestResult smaResult = runBackTest(smaStrategy, smaPortfolio, smaEngine, bars, initialCash);    
@@ -34,7 +34,7 @@ BacktestResult getSMAResult() {
     return smaResult;
 }
 
-BacktestResult getRSIResult() {
+BacktestResult getRSIResult(int period) {
     double initialCash = 10000;
 
     CSVReader reader;
@@ -46,7 +46,7 @@ BacktestResult getRSIResult() {
     EventQueue rsiQueue;
     Portfolio rsiPortfolio(initialCash, rsiQueue);
     ExecutionHandler rsiExecutionHandler(rsiQueue);
-    RSIStrategy rsiStrategy(dataHandler, rsiQueue, 14);
+    RSIStrategy rsiStrategy(dataHandler, rsiQueue, period);
     Engine rsiEngine(rsiQueue, rsiPortfolio, rsiExecutionHandler);
 
     BacktestResult rsiResult = runBackTest(rsiStrategy, rsiPortfolio, rsiEngine, bars, initialCash);
@@ -54,7 +54,7 @@ BacktestResult getRSIResult() {
     return rsiResult;    
 }
 
-BacktestResult getMACDResult() {
+BacktestResult getMACDResult(int fastPeriod, int slowPeriod, int signalPeriod) {
     double initialCash = 10000;
 
     CSVReader reader;
@@ -66,7 +66,7 @@ BacktestResult getMACDResult() {
     EventQueue macdQueue;
     Portfolio macdPortfolio(initialCash, macdQueue);
     ExecutionHandler macdExecutionHandler(macdQueue);
-    MACDStrategy macdStrategy(dataHandler, macdQueue, 12, 26, 9);
+    MACDStrategy macdStrategy(dataHandler, macdQueue, fastPeriod, slowPeriod, signalPeriod);
     Engine macdEngine(macdQueue, macdPortfolio, macdExecutionHandler);
 
     BacktestResult macdResult = runBackTest(macdStrategy, macdPortfolio, macdEngine, bars, initialCash);

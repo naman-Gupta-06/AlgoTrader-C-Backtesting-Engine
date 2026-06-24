@@ -2,8 +2,8 @@
 
 #include "backtest_result.hpp"
 
-BacktestResult getSMAResult();
+BacktestResult getSMAResult(int shortPeriod, int longPeriod);
 
-BacktestResult getRSIResult();
+BacktestResult getRSIResult(int period);
 
-BacktestResult getMACDResult();
+BacktestResult getMACDResult(int fastPeriod, int slowPeriod, int signalPeriod);

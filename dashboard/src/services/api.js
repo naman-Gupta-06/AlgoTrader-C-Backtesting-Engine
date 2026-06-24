@@ -10,7 +10,7 @@ export async function getResults() {
     return response.json();
 }
 
-export async function runBacktest(strategy) {
+export async function runBacktest(strategy, params) {
     const response =
         await fetch("/api/run", {
             method: "POST",
@@ -19,8 +19,12 @@ export async function runBacktest(strategy) {
                 "Content-Type": "application/json"
             },
 
-            body: JSON.stringify({ strategy })
+            body: JSON.stringify({ strategy, ...params })
         });
+
+        if (!response.ok) {
+            throw new Error("Failed to run backtest");
+        }
 
     const text = await response.text();
 

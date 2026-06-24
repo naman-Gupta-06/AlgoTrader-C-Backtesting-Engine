@@ -3,6 +3,54 @@
 #include "api/api_service.hpp"
 #include <crow/middlewares/cors.h>
 
+crow::json::wvalue buildResponse(
+    const BacktestResult& result)
+{
+    crow::json::wvalue response;
+
+    response["metrics"]["finalValue"] =
+        result.finalValue;
+
+    response["metrics"]["returnPct"] =
+        result.returnPct;
+
+    response["metrics"]["pnl"] =
+        result.pnl;
+
+    response["metrics"]["maxDrawdown"] =
+        result.maxDrawdown;
+
+    response["metrics"]["winRate"] =
+        result.winRate;
+
+    response["metrics"]["averageTradePnL"] =
+        result.averageTradePnL;
+
+    response["metrics"]["sharpeRatio"] =
+        result.sharpeRatio;
+
+    response["metrics"]["tradeCount"] =
+        result.tradeCount;
+
+    for (size_t i = 0;
+         i < result.equityCurve.size();
+         ++i)
+    {
+        response["equityCurve"][i] =
+            result.equityCurve[i];
+    }
+
+    for (size_t i = 0;
+         i < result.tradePnLs.size();
+         ++i)
+    {
+        response["tradePnLs"][i] =
+            result.tradePnLs[i];
+    }
+
+    return response;
+}
+
 int main() {
     crow::App<crow::CORSHandler> app;
 
@@ -20,45 +68,6 @@ int main() {
         return "Backtester API";
     });
 
-    CROW_ROUTE(app, "/results") ([]() {
-        auto result = getSMAResult();
-
-        crow::json::wvalue response;
-
-        response["metrics"]["finalValue"] =
-        result.finalValue;
-
-        response["metrics"]["returnPct"] =
-            result.returnPct;
-
-        response["metrics"]["pnl"] =
-            result.pnl;
-
-        response["metrics"]["maxDrawdown"] =
-            result.maxDrawdown;
-
-        response["metrics"]["winRate"] =
-            result.winRate;
-
-        response["metrics"]["averageTradePnL"] =
-            result.averageTradePnL;
-
-        response["metrics"]["sharpeRatio"] =
-            result.sharpeRatio;
-
-        response["metrics"]["tradeCount"] =
-            result.tradeCount;
-
-        for(size_t i = 0; i < result.equityCurve.size(); i++) {
-            response["equityCurve"][i] = result.equityCurve[i];
-        }
-
-        for(size_t i = 0; i < result.tradePnLs.size(); i++) {
-            response["tradePnLs"][i] = result.tradePnLs[i];
-        }
-
-        return response;
-    });
 
     CROW_ROUTE(app, "/run")
     .methods("POST"_method)
@@ -77,26 +86,37 @@ int main() {
         BacktestResult result;
     
         if(strategy == "SMA") {
-            result = getSMAResult();
+            
+            int shortPeriod = body.has("shortPeriod") ? body["shortPeriod"].i() : 5;
+
+            int longPeriod = body.has("longPeriod") ? body["longPeriod"].i() : 20;
+
+            result = getSMAResult(shortPeriod, longPeriod);
 
         } else if(strategy == "RSI") {
-            result = getRSIResult();
+
+            int period = body.has("period") ? body["period"].i() : 14;
+
+            result = getRSIResult(period);
 
         } else if(strategy == "MACD") {
-            result = getMACDResult();
+            
+            int fastPeriod = body.has("fastPeriod") ? body["fastPeriod"].i() : 12;
+            
+            int slowPeriod = body.has("slowPeriod") ? body["slowPeriod"].i() : 26;
+            
+            int signalPeriod = body.has("signalPeriod") ? body["signalPeriod"].i() : 9; 
+            
+            std::cout << "MACD: " << fastPeriod << " " << slowPeriod << " " << signalPeriod << std::endl;
+            
+            result = getMACDResult(fastPeriod, slowPeriod, signalPeriod);
 
         } else {
             return crow::response(400);
 
         }
 
-        crow::json::wvalue response;
-        response["metrics"]["finalValue"] = result.finalValue;
-        for (size_t i = 0; i < result.equityCurve.size(); ++i) {
-            response["equityCurve"][i] = result.equityCurve[i];
-        }
-
-        return crow::response(response);
+        return crow::response(buildResponse(result));
     });
 
     app.port(8080).run();
