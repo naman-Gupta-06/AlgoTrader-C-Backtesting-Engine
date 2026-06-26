@@ -1,1 +1,9 @@
-build/
+# data 
+backend/data/TCS.NS.csv
+
+# Backend
+backend/build/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/

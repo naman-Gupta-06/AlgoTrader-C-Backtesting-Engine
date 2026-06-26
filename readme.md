@@ -1,245 +1,371 @@
-# AlgoTrader - Event-Driven Backtesting Engine
+# AlgoTrader
+### Event-Driven Algorithmic Trading Backtesting Platform
 
-A high-performance event-driven backtesting engine built in C++ with a React dashboard for strategy analysis and visualization.
+A modern algorithmic trading backtesting platform built with **C++** and **React**, designed to simulate quantitative trading strategies, evaluate performance, and visualize portfolio analytics through an interactive dashboard.
 
-## Overview
+  The project follows an **event-driven architecture**, separating market data, strategy logic, order execution, portfolio management, and performance analytics into independent modules.
+  
+  ---
+## Features
 
-AlgoTrader simulates algorithmic trading strategies on historical market data using an event-driven architecture similar to professional quantitative trading systems.
+### Trading Strategies
 
-The project consists of:
+Currently implemented strategies:
 
-* **C++ Backtesting Engine** — core simulation and performance calculations
-* **Crow REST API** — exposes backtesting results over HTTP
-* **React Dashboard** — interactive UI for strategy configuration and visualization
+* Simple Moving Average (SMA) Crossover
 
-Supported strategies:
+* Relative Strength Index (RSI)
 
-* SMA (Simple Moving Average Crossover)
-* RSI (Relative Strength Index)
-* MACD (Moving Average Convergence Divergence)
+* Moving Average Convergence Divergence (MACD)
+
+Each strategy can be configured directly from the dashboard without recompiling the backend.  
 
 ---
 
-## Features
+## Performance Metrics
 
-### Backtesting Engine
-
-* Event-driven architecture
-* Market, Signal, Order, and Fill events
-* Portfolio tracking
-* Position management
-* Equity curve generation
-* Trade logging
-
-### Performance Metrics
+The engine automatically computes:
 
 * Final Portfolio Value
-* Total PnL
-* Return Percentage
-* Sharpe Ratio
-* Maximum Drawdown
+
+* Total Return (%)
+
+* Net Profit & Loss
+
 * Win Rate
+
+* Sharpe Ratio
+
+* Maximum Drawdown
+
 * Average Trade PnL
+
 * Trade Count
 
-### REST API
+---
 
-#### GET /results
+## Interactive Dashboard
 
-Returns default backtest results.
+The React frontend communicates with the C++ backend through REST APIs and provides:
 
-#### POST /run
+* Strategy selection
 
-Runs a backtest with user-supplied parameters.
+* Parameter configuration
 
-Example:
+* Portfolio equity curve
+
+* Drawdown visualization
+
+* Performance KPI cards
+
+* Trade history
+
+* Portfolio statistics
+
+* Analytics dashboard
+
+---
+
+## Project Architecture
+
+<h2 align="center">Project Architecture</h2>
+<p align="center">
+  <img
+    src="frontend/src/assets/Architecture_diagram.png"
+    alt="Event-Driven Algorithmic Trading Backtesting Pipeline"
+    width="850"
+  />
+</p>
+
+---
+
+## Tech Stack
+
+### Backend
+
+* C++17
+
+* Crow HTTP Framework
+
+* Event-driven architecture
+
+* Object-Oriented Design
+
+* STL
+
+* CSV market data processing
+
+### Frontend
+
+* React
+
+* Vite
+
+* Recharts
+
+* JavaScript
+
+* HTML
+
+* CSS
+
+---
+
+  
+## Project Structure
+```
+## Project Structure
+
+```text
+AlgoTrader/
+│
+├── backend/
+│   ├── api/                     # Crow REST API
+│   ├── data/                    # Historical market data (CSV)
+│   ├── include/                 # Header files
+│   ├── src/                     # Backtesting engine implementation
+│   ├── CMakeLists.txt
+│   └── main.cpp
+│
+├── frontend/
+│   ├── public/                  # Static assets
+│   ├── src/
+│   │   ├── assets/              # README images & screenshots
+│   │   ├── components/
+│   │   │   ├── charts/          # Equity & Drawdown charts
+│   │   │   ├── metrics/         # KPI cards & statistics
+│   │   │   ├── pages/           # Dashboard panels
+│   │   │   └── strategy/        # Strategy controls & summaries
+│   │   ├── services/
+│   │   │   └── api.js           # Backend API communication
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   │
+│   ├── package.json
+│   └── vite.config.js
+│
+├── docs/
+│   ├── Architecture_Diagram.png
+│   ├── Dashboard.png
+│   ├── Portfolio.png
+│   ├── Markets.png
+│   └── Analytics.png
+│
+├── README.md
+└── LICENSE
+``````
+---
+
+## Backend Design
+
+The backend follows an event-driven workflow.
+
+
+1. Historical market data is loaded.
+
+2. A selected strategy generates BUY/SELL signals.
+
+3. Signals are pushed into an event queue.
+
+4. Portfolio executes trades.
+
+5. Equity curve is updated.
+
+6. Performance metrics are calculated.
+
+7. Results are returned as JSON through the REST API.
+
+  
+This modular design makes it straightforward to introduce additional strategies or execution models.
+
+---
+
+
+## Implemented Strategies
+  
+### SMA Crossover
+
+Generates BUY and SELL signals whenever the short moving average crosses the long moving average.
+
+Parameters:
+
+* Short Window
+
+* Long Window
+
+---  
+### RSI
+
+Momentum strategy using the Relative Strength Index.
+
+Parameters:
+
+* RSI Period  
+---
+
+### MACD
+
+Momentum strategy using exponential moving averages.
+
+Parameters:
+
+* Fast EMA
+
+* Slow EMA
+
+* Signal Period  
+
+---
+## Dashboard Pages
+
+### Dashboard  
+
+* Strategy selection
+
+* Backtest controls
+
+* Key performance indicators
+
+* Equity curve
+
+* Drawdown chart
+
+* Strategy summary
+
+### Portfolio
+
+* Trade history
+
+* Winning/Losing trades
+
+* Running PnL
+
+* Portfolio statistics
+
+### Markets
+
+* Dataset summary
+
+* Equity visualization
+
+* Drawdown visualization
+
+  
+### Analytics
+
+* Risk metrics
+
+* Execution statistics
+
+* Trade distribution
+
+* Win/Loss analysis
+
+---
+
+## API
+
+### Run Backtest
+
+```
+POST /run
+```
+
+Example request:
 
 ```json
 {
-  "strategy": "SMA",
-  "shortPeriod": 5,
-  "longPeriod": 20
+"strategy": "SMA",
+
+"shortPeriod": 5,
+
+"longPeriod": 20
+
+}
+```
+
+Example response:
+
+```json
+
+{
+"metrics": { ... },
+
+"equityCurve": [ ... ],
+
+"drawdownCurve": [ ... ],
+
+"trades": [ ... ],
+
+"strategyInfo": { ... },
+
+"backtestInfo": { ... }
 }
 ```
 
 ---
 
-## Architecture
-
-```text
-                 Historical Data
-                         |
-                         v
-
-                  +-------------+
-                  | Strategy    |
-                  +-------------+
-                         |
-                    SignalEvent
-                         |
-                         v
-
-                  +-------------+
-                  | Portfolio   |
-                  +-------------+
-                         |
-                     OrderEvent
-                         |
-                         v
-
-                  +-------------+
-                  | Execution   |
-                  +-------------+
-                         |
-                      FillEvent
-                         |
-                         v
-
-                  +-------------+
-                  | Portfolio   |
-                  +-------------+
-                         |
-                         v
-
-                  Equity Curve
-                  Trade History
-                  Metrics
-```
-
----
-
-## Project Structure
-
-```text
-Event_backend_engine/
-
-├── include/
-│   ├── event.hpp
-│   ├── portfolio.hpp
-│   ├── strategy.hpp
-│   ├── backtest.hpp
-│   └── ...
-│
-├── src/
-│   ├── portfolio.cpp
-│   ├── strategy.cpp
-│   ├── backtest.cpp
-│   ├── server.cpp
-│   └── ...
-│
-├── dashboard/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── services/
-│   │   └── App.jsx
-│   │
-│   └── package.json
-│
-└── data/
-```
-
----
-
-## Technology Stack
+## Building
 
 ### Backend
 
-* C++17
-* Crow
-* CMake
-
-### Frontend
-
-* React
-* Vite
-* Chart.js
-
----
-
-## Running the Backend
-
-Build:
-
 ```bash
 mkdir build
+
 cd build
 
 cmake ..
+
 make
-```
 
-Run:
-
-```bash
 ./server
-```
 
-Server starts on:
-
-```text
-http://localhost:8080
 ```
 
 ---
 
-## Running the Frontend
-
-From the dashboard directory:
+### Frontend
 
 ```bash
+
+cd frontend
+
 npm install
+
 npm run dev
+
 ```
-
-Open:
-
-```text
-http://localhost:5173
-```
-
+  
 ---
 
-## Example Results
+## Screenshots
 
-### SMA (5,20)
+### Dashboard  
 
-* Final Value: 10000.25
-* Sharpe Ratio: 0.25
-* Win Rate: 37.5%
+<p align="center">
+  <img src="frontend/src/assets/Dashboard.png" width="900">
+</p>
 
-### MACD (12,26,9)
+### Portfolio
 
-* Final Value: 10000.06
-* Sharpe Ratio: -0.0037
-* Win Rate: 33.3%
+<p align="center">
+  <img src="frontend/src/assets/Portfolio.png" width="900">
+</p>
 
----
+### Markets
 
-## Future Improvements
+<p align="center">
+  <img src="frontend/src/assets/Markets.png" width="900">
+</p>
 
-* Multi-asset support
-* Buy-and-hold benchmark comparison
-* Commission and slippage modeling
-* Parameter optimization
-* Strategy comparison dashboard
-* Live market data integration
+### Analytics
 
----
-
-## Key Learnings
-
-This project demonstrates:
-
-* Event-driven system design
-* Modern C++ development
-* REST API development with Crow
-* Frontend-backend integration
-* Quantitative trading concepts
-* Performance metric calculation
-* React dashboard development
+<p align="center">
+  <img src="frontend/src/assets/Analytics.png" width="900">
+</p>
 
 ---
-
 ## License
 
-MIT License
+This project is licensed under the MIT License.
