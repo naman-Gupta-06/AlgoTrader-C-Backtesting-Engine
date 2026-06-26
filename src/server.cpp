@@ -32,20 +32,25 @@ crow::json::wvalue buildResponse(
     response["metrics"]["tradeCount"] =
         result.tradeCount;
 
-    for (size_t i = 0;
-         i < result.equityCurve.size();
-         ++i)
-    {
-        response["equityCurve"][i] =
-            result.equityCurve[i];
+    for (size_t i = 0; i < result.equityCurve.size(); ++i) {
+        response["equityCurve"][i] = result.equityCurve[i];
     }
 
-    for (size_t i = 0;
-         i < result.tradePnLs.size();
-         ++i)
-    {
-        response["tradePnLs"][i] =
-            result.tradePnLs[i];
+    for(size_t i=0;i<result.trades.size();i++) {
+
+        response["trades"][i]["id"] = result.trades[i].id;
+
+        response["trades"][i]["side"] = result.trades[i].side;
+
+        response["trades"][i]["entryPrice"] = result.trades[i].entryPrice;
+
+        response["trades"][i]["exitPrice"] = result.trades[i].exitPrice;
+
+        response["trades"][i]["pnl"] = result.trades[i].pnl;
+    }
+
+    for (size_t i = 0; i < result.drawdownCurve.size(); ++i) {
+        response["drawdownCurve"][i] = result.drawdownCurve[i];
     }
 
     return response;

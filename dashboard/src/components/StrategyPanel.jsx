@@ -1,71 +1,69 @@
-import StrategySelector from "./StrategySelector";
 import StrategyControls from "./StrategyControls";
 
-const strategyDescriptions = {
-    SMA: "Generates buy/sell signals when a fast moving average crosses a slow moving average.",
-    RSI: "Uses overbought/oversold levels of the Relative Strength Index to trigger entries and exits.",
-    MACD: "Trades based on the convergence and divergence between fast and slow exponential moving averages.",
-};
+/**
+ * StrategyPanel — Parameters + Run button only.
+ * Strategy selection is handled at the page level as a horizontal row.
+ */
+function StrategyPanel({ strategy, params, setParams, loading, onRun }) {
+    const badgeMap = {
+        SMA:  { badge: "Trend",    cls: "badge-cyan"   },
+        RSI:  { badge: "Mean Rev", cls: "badge-purple" },
+        MACD: { badge: "Momentum", cls: "badge-amber"  },
+    };
+    const { badge, cls } = badgeMap[strategy] ?? badgeMap.SMA;
 
-function StrategyPanel({ strategy, setStrategy, params, setParams, loading, onRun }) {
     return (
-        <div className="bg-[#12151c] border border-[#1e2433] rounded-2xl p-6 shadow-xl space-y-6 sticky top-[65px]">
+        <div className="card" style={{ overflow: "hidden" }}>
             {/* Header */}
-            <div>
-                <h2 className="text-[#e2e8f0] font-semibold text-base">Strategy Controls</h2>
-                <p className="text-[#4a5568] text-xs font-mono mt-0.5">Configure and run your backtest</p>
+            <div style={{ padding: "18px 22px", borderBottom: "1px solid var(--border-0)" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                    <h2 className="t-h2">Backtest Controls</h2>
+                    <span className={`badge ${cls}`}>{badge}</span>
+                </div>
+                <p className="t-small" style={{ marginTop: 4 }}>Set parameters and run</p>
             </div>
-
-            {/* Strategy selector */}
-            <div className="space-y-2">
-                <p className="text-[#4a5568] text-[10px] font-mono uppercase tracking-widest">Strategy</p>
-                <StrategySelector strategy={strategy} setStrategy={setStrategy} />
-                <p className="text-[#2a3147] text-[11px] font-mono leading-relaxed pt-1">
-                    {strategyDescriptions[strategy]}
-                </p>
-            </div>
-
-            {/* Divider */}
-            <div className="border-t border-[#1e2433]" />
 
             {/* Parameters */}
-            <div className="space-y-3">
-                <p className="text-[#4a5568] text-[10px] font-mono uppercase tracking-widest">Parameters</p>
-                <StrategyControls strategy={strategy} params={params} setParams={setParams} />
+            <div style={{ padding: "20px 22px", display: "flex", flexDirection: "column", gap: 18 }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                    <p style={{
+                        fontSize: "0.65rem", fontWeight: 600, color: "var(--text-3)",
+                        letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12,
+                    }}>Parameters</p>
+                    <StrategyControls strategy={strategy} params={params} setParams={setParams} />
+                </div>
+
+                <div className="divider" />
+
+                {/* Run */}
+                <div>
+                    <button className="btn-primary" onClick={onRun} disabled={loading}>
+                        {loading ? (
+                            <>
+                                <div className="spin" style={{
+                                    width: 14, height: 14,
+                                    border: "2px solid rgba(0,0,0,0.3)",
+                                    borderTopColor: "rgba(0,0,0,0.7)",
+                                    borderRadius: "50%",
+                                }} />
+                                Running…
+                            </>
+                        ) : (
+                            <>
+                                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M5 3l14 9-14 9V3z" />
+                                </svg>
+                                Run Backtest
+                            </>
+                        )}
+                    </button>
+                    <p style={{
+                        textAlign: "center", marginTop: 10,
+                        fontSize: "0.65rem", color: "var(--text-3)",
+                        letterSpacing: "0.04em",
+                    }}>C++ event engine · port 8080</p>
+                </div>
             </div>
-
-            {/* Divider */}
-            <div className="border-t border-[#1e2433]" />
-
-            {/* Run button */}
-            <button
-                onClick={onRun}
-                disabled={loading}
-                className={`w-full py-3 rounded-xl font-mono font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 ${
-                    loading
-                        ? "bg-[#1e2433] text-[#4a5568] cursor-not-allowed"
-                        : "bg-gradient-to-r from-[#38bdf8] to-[#818cf8] text-[#0d0f14] hover:opacity-90 hover:shadow-lg hover:shadow-[#38bdf8]/20 active:scale-[0.98]"
-                }`}
-            >
-                {loading ? (
-                    <>
-                        <div className="w-4 h-4 border-2 border-[#4a5568] border-t-[#718096] rounded-full animate-spin" />
-                        Running…
-                    </>
-                ) : (
-                    <>
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 3l14 9-14 9V3z" />
-                        </svg>
-                        Run Backtest
-                    </>
-                )}
-            </button>
-
-            {/* Footer note */}
-            <p className="text-[#2a3147] text-[10px] font-mono text-center">
-                Powered by C++ event-driven engine · port 8080
-            </p>
         </div>
     );
 }

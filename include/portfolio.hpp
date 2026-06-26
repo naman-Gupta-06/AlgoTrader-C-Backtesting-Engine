@@ -3,6 +3,7 @@
 #include "event.hpp"
 #include "portfolio.hpp"
 #include "event_queue.hpp"
+#include <backtest_result.hpp>
 
 #include <vector>
 
@@ -13,11 +14,14 @@ private:
     int shares;
     int tradeCount;
     double entryPrice;
-    bool inPosition;
+    // bool inPosition;
+    double peakEquity;
     
+
+    std::vector<double> drawdownCurve;
     EventQueue& eventqueue;
     std::vector<double> equityCurve;
-    std::vector<double> tradePnLs;
+    std::vector<Trade> trades;
 
 
 public:
@@ -36,5 +40,7 @@ public:
 
     const std::vector<double>& getEquityCurve() const;
 
-    const std::vector<double>& getTradePnLs() const;
+    const std::vector<Trade>& getTrades() const;
+
+    const std::vector<double>& getDrawdownCurve() const;
 };

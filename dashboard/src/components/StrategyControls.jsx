@@ -1,78 +1,137 @@
-function ParamInput({ label, hint, value, onChange }) {
+/* Custom stepper input — no ugly white browser spinners */
+function NumberInput({ value, onChange }) {
+    const step = v => onChange({ target: { value: v } });
     return (
-        <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between">
-                <label className="text-[#4a5568] text-[10px] font-mono uppercase tracking-widest">{label}</label>
-                {hint && <span className="text-[#2a3147] text-[10px] font-mono">{hint}</span>}
-            </div>
+        <div style={{
+            display: "flex",
+            alignItems: "stretch",
+            border: "1px solid var(--border-0)",
+            borderRadius: "var(--radius-sm)",
+            background: "var(--bg-0)",
+            overflow: "hidden",
+            transition: "border-color 0.15s, box-shadow 0.15s",
+        }}
+            onFocusCapture={e => e.currentTarget.style.borderColor = "rgba(56,189,248,0.5)"}
+            onBlurCapture={e => e.currentTarget.style.borderColor = "var(--border-0)"}
+        >
+            {/* Number field — hide native spinners via inline style */}
             <input
                 type="number"
                 value={value}
                 onChange={onChange}
-                className="w-full bg-[#0d0f14] border border-[#1e2433] hover:border-[#2a3147] focus:border-[#38bdf8]/40 focus:outline-none rounded-xl px-3 py-2.5 text-[#e2e8f0] text-sm font-mono transition-colors duration-150"
+                style={{
+                    flex: 1,
+                    padding: "10px 14px",
+                    border: "none",
+                    background: "transparent",
+                    color: "var(--text-0)",
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.9rem",
+                    fontWeight: 500,
+                    outline: "none",
+                    /* Hide spinners */
+                    MozAppearance: "textfield",
+                    WebkitAppearance: "none",
+                    appearance: "textfield",
+                }}
             />
+            {/* Custom stepper buttons */}
+            <div style={{
+                display: "flex",
+                flexDirection: "column",
+                borderLeft: "1px solid var(--border-0)",
+                flexShrink: 0,
+            }}>
+                <button
+                    type="button"
+                    onClick={() => step(Number(value) + 1)}
+                    style={{
+                        flex: 1,
+                        padding: "0 10px",
+                        background: "none",
+                        border: "none",
+                        borderBottom: "1px solid var(--border-0)",
+                        color: "var(--text-3)",
+                        cursor: "pointer",
+                        fontSize: 9,
+                        lineHeight: 1,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        transition: "background 0.12s, color 0.12s",
+                        minWidth: 32,
+                    }}
+                    onMouseEnter={e => { e.currentTarget.style.background = "var(--bg-2)"; e.currentTarget.style.color = "var(--text-0)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.color = "var(--text-3)"; }}
+                >▲</button>
+                <button
+                    type="button"
+                    onClick={() => step(Number(value) - 1)}
+                    style={{
+                        flex: 1,
+                        padding: "0 10px",
+                        background: "none",
+                        border: "none",
+                        color: "var(--text-3)",
+                        cursor: "pointer",
+                        fontSize: 9,
+                        lineHeight: 1,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        transition: "background 0.12s, color 0.12s",
+                        minWidth: 32,
+                    }}
+                    onMouseEnter={e => { e.currentTarget.style.background = "var(--bg-2)"; e.currentTarget.style.color = "var(--text-0)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.color = "var(--text-3)"; }}
+                >▼</button>
+            </div>
+        </div>
+    );
+}
+
+function LabelledInput({ label, hint, value, onChange }) {
+    return (
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <label style={{
+                    fontSize: "0.68rem", fontWeight: 600, color: "var(--text-3)",
+                    letterSpacing: "0.07em", textTransform: "uppercase",
+                }}>{label}</label>
+                {hint && <span style={{
+                    fontSize: "0.68rem", color: "var(--text-3)", opacity: 0.6, fontWeight: 500,
+                }}>{hint}</span>}
+            </div>
+            <NumberInput value={value} onChange={onChange} />
         </div>
     );
 }
 
 function StrategyControls({ strategy, params, setParams }) {
-    if (strategy === "SMA") {
-        return (
-            <div className="space-y-3">
-                <ParamInput
-                    label="Short Period"
-                    hint="Fast MA window"
-                    value={params.shortPeriod}
-                    onChange={(e) => setParams({ ...params, shortPeriod: Number(e.target.value) })}
-                />
-                <ParamInput
-                    label="Long Period"
-                    hint="Slow MA window"
-                    value={params.longPeriod}
-                    onChange={(e) => setParams({ ...params, longPeriod: Number(e.target.value) })}
-                />
-            </div>
-        );
-    }
-
-    if (strategy === "RSI") {
-        return (
-            <div className="space-y-3">
-                <ParamInput
-                    label="Period"
-                    hint="Look-back window"
-                    value={params.period}
-                    onChange={(e) => setParams({ ...params, period: Number(e.target.value) })}
-                />
-            </div>
-        );
-    }
-
-    if (strategy === "MACD") {
-        return (
-            <div className="space-y-3">
-                <ParamInput
-                    label="Fast Period"
-                    hint="Short EMA"
-                    value={params.fastPeriod}
-                    onChange={(e) => setParams({ ...params, fastPeriod: Number(e.target.value) })}
-                />
-                <ParamInput
-                    label="Slow Period"
-                    hint="Long EMA"
-                    value={params.slowPeriod}
-                    onChange={(e) => setParams({ ...params, slowPeriod: Number(e.target.value) })}
-                />
-                <ParamInput
-                    label="Signal Period"
-                    hint="Smoothing"
-                    value={params.signalPeriod}
-                    onChange={(e) => setParams({ ...params, signalPeriod: Number(e.target.value) })}
-                />
-            </div>
-        );
-    }
-
+    if (strategy === "SMA") return (
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <LabelledInput label="Short Period" hint="Fast MA" value={params.shortPeriod}
+                onChange={e => setParams({ ...params, shortPeriod: Number(e.target.value) })} />
+            <LabelledInput label="Long Period" hint="Slow MA" value={params.longPeriod}
+                onChange={e => setParams({ ...params, longPeriod: Number(e.target.value) })} />
+        </div>
+    );
+    if (strategy === "RSI") return (
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <LabelledInput label="Period" hint="Look-back" value={params.period}
+                onChange={e => setParams({ ...params, period: Number(e.target.value) })} />
+        </div>
+    );
+    if (strategy === "MACD") return (
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <LabelledInput label="Fast Period" hint="Short EMA" value={params.fastPeriod}
+                onChange={e => setParams({ ...params, fastPeriod: Number(e.target.value) })} />
+            <LabelledInput label="Slow Period" hint="Long EMA" value={params.slowPeriod}
+                onChange={e => setParams({ ...params, slowPeriod: Number(e.target.value) })} />
+            <LabelledInput label="Signal Period" hint="Smoothing" value={params.signalPeriod}
+                onChange={e => setParams({ ...params, signalPeriod: Number(e.target.value) })} />
+        </div>
+    );
     return null;
 }
 

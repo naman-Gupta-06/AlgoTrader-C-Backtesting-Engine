@@ -28,26 +28,26 @@ double Metrics::calculateMaxDrawdown(const std::vector<double>& equityCurve) {
     return maxDrawdown * 100.0;
 }
 
-double Metrics::calculateWinRate(const std::vector<double>& tradePnLs) {
-    if(tradePnLs.empty()) return 0.0;
+double Metrics::calculateWinRate(const std::vector<Trade>& trades) {
+    if(trades.empty()) return 0.0;
 
     int winners = 0;
-    for(double pnl : tradePnLs) {
-        if(pnl > 0) winners++;
+    for(const auto& trade : trades) {
+        if(trade.pnl > 0) winners++;
     }
 
-    return (static_cast<double>(winners) / tradePnLs.size()) * 100.0;
+    return (static_cast<double>(winners) / trades.size()) * 100.0;
 }
 
-double Metrics::calculateAverageTradePnL(const std::vector<double>& tradePnLs) {
-    if(tradePnLs.empty()) return 0.0;
+double Metrics::calculateAverageTradePnL(const std::vector<Trade>& trades) {
+    if(trades.empty()) return 0.0;
 
     double totalPnL = 0.0;
-    for(double pnl : tradePnLs) {
-        totalPnL += pnl;
+    for(const auto& trade : trades) {
+        totalPnL += trade.pnl;
     }
 
-    return totalPnL / tradePnLs.size();
+    return totalPnL / trades.size();
 }
 
 

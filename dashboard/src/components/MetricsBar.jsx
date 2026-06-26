@@ -1,21 +1,24 @@
 import MetricCard from "./MetricCard";
 
 function MetricsBar({ metrics }) {
-    const returnIsPositive = metrics.returnPct >= 0;
-
+    const pos = metrics.returnPct >= 0;
     return (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: 16,
+        }}>
             <MetricCard
                 title="Final Value"
-                value={`$${metrics.finalValue.toFixed(2)}`}
+                value={`$${metrics.finalValue.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
                 sub="Portfolio NAV"
                 accent="blue"
             />
             <MetricCard
                 title="Total Return"
-                value={`${returnIsPositive ? "+" : ""}${metrics.returnPct.toFixed(2)}%`}
-                sub={returnIsPositive ? "Profitable run" : "Loss run"}
-                accent={returnIsPositive ? "green" : "red"}
+                value={`${pos ? "+" : ""}${metrics.returnPct.toFixed(2)}%`}
+                sub={pos ? "Profitable run" : "Loss run"}
+                accent={pos ? "green" : "red"}
             />
             <MetricCard
                 title="Sharpe Ratio"

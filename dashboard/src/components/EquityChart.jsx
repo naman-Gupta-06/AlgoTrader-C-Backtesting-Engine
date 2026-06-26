@@ -1,101 +1,192 @@
 import {
-    XAxis,
-    YAxis,
-    CartesianGrid,
-    Tooltip,
-    ReferenceLine,
-    ResponsiveContainer,
-    Area,
-    AreaChart
+    Area, AreaChart, CartesianGrid,
+    ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceLine,
 } from "recharts";
 
-const CustomTooltip = ({ active, payload, label }) => {
-    if (active && payload && payload.length) {
-        const val = payload[0].value;
-        const isPositive = val >= 1;
-        return (
-            <div className="bg-[#12151c] border border-[#1e2433] rounded-xl px-4 py-3 shadow-2xl">
-                <p className="text-[#4a5568] text-xs font-mono mb-1">Trade #{label + 1}</p>
-                <p className={`text-base font-bold font-mono ${isPositive ? "text-[#10b981]" : "text-[#f43f5e]"}`}>
-                    {val.toFixed(4)}
-                </p>
-            </div>
-        );
-    }
-    return null;
-};
+function CustomTooltip({ active, payload, label }) {
+    if (!active || !payload?.length) return null;
+    const val = payload[0].value;
+    const pos = val >= 1;
+    return (
+        <div style={{
+            background: "var(--bg-1)",
+            border: "1px solid var(--border-0)",
+            borderRadius: "var(--radius-md)",
+            padding: "12px 16px",
+            boxShadow: "var(--shadow-deep)",
+            minWidth: 140,
+        }}>
+            <p style={{ color: "var(--text-3)", fontSize: 10, fontFamily: "var(--font-mono)", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                Bar #{label + 1}
+            </p>
+            <p style={{
+                color: pos? "var(--green)" : "var(--red)",
+                fontSize: 18, fontWeight: 700,
+                fontFamily: "var(--font-mono)",
+                letterSpacing: "-0.01em",
+            }}>
+                {pos ? "+" : ""}{val.toFixed(4)}
+            </p>
+            <p style={{ color: "var(--text-3)", fontSize: 10, fontFamily: "var(--font-mono)", marginTop: 4 }}>
+                Cumulative equity
+            </p>
+        </div>
+    );
+}
 
 function EquityChart({ equityCurve }) {
-    const chartData = equityCurve.map((value, index) => ({ index, value }));
-
-    const minValue = Math.min(...equityCurve);
-    const maxValue = Math.max(...equityCurve);
-    const padding = (maxValue - minValue) * 0.08 || 0.05;
-    const isPositive = equityCurve[equityCurve.length - 1] >= equityCurve[0];
-    const lineColor = isPositive ? "#10b981" : "#f43f5e";
-    const gradientId = isPositive ? "equityGradientGreen" : "equityGradientRed";
-    const gradientStart = isPositive ? "rgba(16,185,129,0.25)" : "rgba(244,63,94,0.25)";
+    const chartData  = equityCurve.map((value, index) => ({ index, value }));
+    const min        = Math.min(...equityCurve);
+    const max        = Math.max(...equityCurve);
+    const pad        = (max - min) * 0.1 || 0.1;
+    const startVal   = equityCurve[0];
+    const endVal     = equityCurve[equityCurve.length - 1];
+    const pos        = endVal >= startVal;
+    const lineColor  = pos ? "var(--green)" : "var(--red)";
+    const gradId     = pos ? "eq-green" : "eq-red";
+    const pct        = startVal !== 0 ? ((endVal - startVal) / Math.abs(startVal)) * 100 : 0;
 
     return (
-        <div className="bg-[#12151c] border border-[#1e2433] rounded-2xl p-6 shadow-xl">
+        <div className="card" style={{ padding: 28 }}>
             {/* Header */}
-            <div className="flex items-center justify-between mb-6">
-                <div>
-                    <h2 className="text-[#e2e8f0] font-semibold text-base">Equity Curve</h2>
-                    <p className="text-[#4a5568] text-xs font-mono mt-0.5">Portfolio value over time</p>
+            <div
+                style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    marginBottom: 28,
+                    gap: 20,
+                }}
+            >
+                {/* Left */}
+                <div style={{ flex: 1 }}>
+                    <p
+                        className="t-micro"
+                        style={{
+                            wordSpacing:"2px",
+                            marginBottom: 6,
+                            textTransform: "uppercase",
+                            letterSpacing: "0.08em",
+                        }}
+                    >
+                        Equity Curve
+                    </p>
+
+                    <h2
+                        className="t-h2"
+                        style={{
+                            wordSpacing:"2px",
+                            margin: 8,
+                            lineHeight: 1.2,
+                        }}
+                    >Portfolio Value Over Time
+                    </h2>
+                    <p
+                        className="t-small"
+                        style={{
+                            margin: 0,
+                            color: "var(--text-4)",
+                            maxWidth: 420,
+                            fontSize: "0.85rem",
+                            opacity: 0.75,
+                            wordSpacing:"2px",
+                        }}
+                    >
+                        Portfolio value after each trade execution.
+                    </p>
                 </div>
-                <div className="flex items-center gap-4">
-                    <div className="text-right">
-                        <p className="text-[#4a5568] text-xs font-mono">Final</p>
-                        <p className={`font-bold font-mono text-sm ${isPositive ? "text-[#10b981]" : "text-[#f43f5e]"}`}>
-                            {maxValue > 0 ? equityCurve[equityCurve.length - 1].toFixed(4) : "—"}
+
+                {/* Right */}
+                <div
+                    style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 14,
+                        flexShrink: 0,
+                    }}
+                >
+                    <div
+                        style={{
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "flex-end",
+                            gap: 6,
+                        }}
+                    >
+                        <p className="t-micro" style={{bottom:6}}>
+                            Final NAV
                         </p>
+
+                        <div
+                            style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 12,
+                            }}
+                        >
+                            <p
+                                className="t-num text-green"
+                                style={{
+                                    margin: 0,
+                                    fontSize: "1.1rem",
+                                    fontWeight: 700,
+                                }}
+                            >
+                                {endVal.toFixed(4)}
+                            </p>
+
+                            <span
+                                className="badge badge-green"
+                                style={{
+                                    padding: "5px 12px",
+                                    fontSize: 12,
+                                }}
+                            >
+                                {"▲"} {Math.abs(pct).toFixed(2)}%
+                            </span>
+                        </div>
                     </div>
-                    <span className={`px-2.5 py-1 rounded-full text-xs font-mono font-medium ${isPositive ? "bg-[#10b981]/10 text-[#10b981] border border-[#10b981]/20" : "bg-[#f43f5e]/10 text-[#f43f5e] border border-[#f43f5e]/20"}`}>
-                        {isPositive ? "▲" : "▼"} {Math.abs(((equityCurve[equityCurve.length - 1] - equityCurve[0]) / equityCurve[0]) * 100).toFixed(2)}%
-                    </span>
                 </div>
             </div>
 
-            <ResponsiveContainer width="100%" height={320}>
-                <AreaChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+            {/* Chart */}
+            <ResponsiveContainer width="100%" height={280}>
+                <AreaChart data={chartData} margin={{ top: 0, right: 4, left: -8, bottom: 0 }}>
                     <defs>
-                        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor={lineColor} stopOpacity={0.25} />
-                            <stop offset="95%" stopColor={lineColor} stopOpacity={0} />
+                        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%"  stopColor={pos ? "#10b981" : "#f43f5e"} stopOpacity={0.18} />
+                            <stop offset="80%" stopColor={pos ? "#10b981" : "#f43f5e"} stopOpacity={0} />
                         </linearGradient>
                     </defs>
-
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e2433" vertical={false} />
-
+                    <CartesianGrid strokeDasharray="3 3" stroke="#141b28" vertical={false} />
                     <XAxis
                         dataKey="index"
-                        stroke="#1e2433"
-                        tick={{ fill: "#4a5568", fontSize: 11, fontFamily: "JetBrains Mono, monospace" }}
+                        stroke="transparent"
+                        tick={{ fill: "var(--text-3)", fontSize: 10, fontFamily: "var(--font-mono)" }}
                         tickLine={false}
                         axisLine={false}
+                        tickFormatter={v => `Bar ${v}`}
+                        interval="preserveStartEnd"
                     />
-
                     <YAxis
-                        domain={[minValue - padding, maxValue + padding]}
-                        tickFormatter={(v) => v.toFixed(2)}
-                        stroke="#1e2433"
-                        tick={{ fill: "#4a5568", fontSize: 11, fontFamily: "JetBrains Mono, monospace" }}
+                        domain={[min - pad, max + pad]}
+                        tickFormatter={v => v.toFixed(1)}
+                        stroke="transparent"
+                        tick={{ fill: "var(--text-3)", fontSize: 10, fontFamily: "var(--font-mono)" }}
                         tickLine={false}
                         axisLine={false}
-                        width={60}
+                        width={52}
                     />
-
-                    <Tooltip content={<CustomTooltip />} />
-
+                    <Tooltip content={<CustomTooltip />} cursor={{ stroke: "var(--border-1)", strokeWidth: 1, strokeDasharray: "4 4" }} />
+                    <ReferenceLine y={startVal} stroke="var(--border-1)" strokeDasharray="4 4" strokeWidth={1} />
                     <Area
                         type="monotone"
                         dataKey="value"
                         stroke={lineColor}
-                        strokeWidth={2}
-                        fill={`url(#${gradientId})`}
+                        strokeWidth={2.5}
+                        fill={`url(#${gradId})`}
                         dot={false}
-                        activeDot={{ r: 5, fill: lineColor, strokeWidth: 0 }}
+                        activeDot={{ r: 5, fill: lineColor, stroke: "var(--bg-1)", strokeWidth: 2 }}
                     />
                 </AreaChart>
             </ResponsiveContainer>

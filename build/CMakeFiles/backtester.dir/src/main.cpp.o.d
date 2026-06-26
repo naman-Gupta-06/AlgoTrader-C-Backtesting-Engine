@@ -185,9 +185,9 @@ CMakeFiles/backtester.dir/src/main.cpp.o: \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/rsi_strategy.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/macd_strategy.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/portfolio.hpp \
+ /media/naman-gupta/new-volume/College/prep/Event_backend_engine/include/backtest_result.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/execution_handler.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/engine.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/report.hpp \
- /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/backtest_result.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/strategy_result.hpp \
  /media/naman-gupta/new-volume/College/prep/Event_backend_engine/src/../include/backtester.hpp

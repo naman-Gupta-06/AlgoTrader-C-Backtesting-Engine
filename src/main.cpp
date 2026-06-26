@@ -61,5 +61,6 @@ int main() {
     Report::printResult("MACD", macdResult);
 
     Report::printComparison(results);
+    
    return 0;
 }

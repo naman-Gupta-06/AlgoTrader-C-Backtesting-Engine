@@ -16,11 +16,13 @@ BacktestResult runBackTest(Strategy& strategy, Portfolio& portfolio, Engine& eng
         result.pnl = Metrics::calculatePnL(initialCash, finalValue);
         result.tradeCount = portfolio.getTradeCount();
         result.maxDrawdown = Metrics::calculateMaxDrawdown(portfolio.getEquityCurve());
-        result.winRate = Metrics::calculateWinRate(portfolio.getTradePnLs());
-        result.averageTradePnL = Metrics::calculateAverageTradePnL(portfolio.getTradePnLs());
+        result.winRate = Metrics::calculateWinRate(portfolio.getTrades());
+        result.averageTradePnL = Metrics::calculateAverageTradePnL(portfolio.getTrades());
         result.sharpeRatio = Metrics::calculateSharpeRatio(portfolio.getEquityCurve());
         result.equityCurve = portfolio.getEquityCurve();
-        result.tradePnLs = portfolio.getTradePnLs();
-        
+        result.trades = portfolio.getTrades();
+        result.drawdownCurve = portfolio.getDrawdownCurve();
+        double initialPrice = bars.front().close;
+
         return result;
 }
